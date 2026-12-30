@@ -1022,6 +1022,196 @@ span.step-tab { cursor: default; }
   font-size: 14px;
 }
 
+/* H87 · Tijdlijn (Oef 1), Ruimtekeuze (Oef 3), Dubbele overdracht (Oef 4) & Dienstketen (Oef 5) */
+.scene-player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.timeline-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.timeline-slot {
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--border-strong);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.timeline-slot:hover { border-color: var(--info-border); background: #FFFFFF; }
+.timeline-slot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.timeline-slot.active {
+  border-style: solid;
+  border-color: var(--info-border);
+  background: var(--info-bg);
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+}
+.timeline-slot.filled {
+  border-style: solid;
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+.timeline-slot.warn {
+  border-style: solid;
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+.timeline-slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+.timeline-slot-body {
+  font-size: 12px;
+  line-height: 1.32;
+  color: var(--text-muted);
+}
+.timeline-slot.filled .timeline-slot-body { color: var(--ok-text); font-weight: 600; }
+
+.zone-chip-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 8px 0 10px;
+}
+.zone-chip {
+  text-align: left;
+  padding: 8px 9px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 1.3;
+  transition: border-color 0.15s, background 0.15s;
+}
+.zone-chip:hover { border-color: var(--info-border); background: var(--bg-subtle); }
+.zone-chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.zone-chip.selected {
+  border-color: var(--info-border);
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-weight: 700;
+}
+.zone-chip small { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+
+.pool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.act-card {
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.act-card:hover { border-color: var(--info-border); background: var(--bg-subtle); }
+.act-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.act-card.assigned {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.12);
+}
+.act-title { font-size: 13px; font-weight: 700; color: var(--text-main); line-height: 1.3; margin-bottom: 3px; }
+.act-meta { font-size: 11.5px; color: var(--text-muted); line-height: 1.3; }
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  margin-bottom: 6px;
+}
+.route-card.routed { border-color: #93C5FD; background: #F8FBFF; }
+.route-card.done-ok { border-color: var(--ok-border); background: var(--ok-bg); }
+.route-card-text { font-size: 13.5px; line-height: 1.36; color: var(--text-main); }
+.route-toggles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.route-toggle-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-subtle);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.route-toggle-btn:hover:not(:disabled) { border-color: var(--info-border); background: #FFFFFF; }
+.route-toggle-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.route-toggle-btn.on-col { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+.route-toggle-btn.on-par { background: #6D28D9; border-color: #6D28D9; color: #FFFFFF; }
+
+.shift-chain-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #134E4A;
+}
+.shift-chain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFFFFF;
+  border: 1px solid #5EEAD4;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes floatZ {
+  0% { opacity: 0.25; transform: translate(0, 2px); }
+  50% { opacity: 1; transform: translate(2px, -3px); }
+  100% { opacity: 0.25; transform: translate(4px, -7px); }
+}
+@keyframes slideSheet {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+.anim-bob { animation: gentleBob 2.2s ease-in-out infinite; }
+.anim-zzz { animation: floatZ 2.4s ease-in-out infinite; }
+.anim-slide { animation: slideSheet 2.4s ease-in-out infinite; }
+.svg-paused .anim-bob, .svg-paused .anim-zzz, .svg-paused .anim-slide,
+.svg-paused .anim-rain, .svg-paused .anim-wave { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-bob, .anim-zzz, .anim-slide, .anim-rain, .anim-wave { animation: none !important; }
+}
+@media (max-width: 720px) {
+  .timeline-strip, .zone-chip-row { grid-template-columns: 1fr; }
+}
+
 /* Voettekst */
 .app-footer {
   max-width: 1200px;
@@ -1424,6 +1614,21 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           ]
         }
       ],
+      obsRevision: {
+        prompt: 'Herzie de interpretatie van de stagiair op basis van jouw tijdlijn (streep de 2 oordelen door en herformuleer):',
+        rawNote: '“09:40: Sami was dwars aan de knutseltafel omdat hij niet wilde luisteren.”',
+        segments: [
+          { id: 'r1', text: '09:40 aan de knutseltafel:', isLabel: false },
+          { id: 'r2', text: 'Sami was dwars', isLabel: true },
+          { id: 'r3', text: 'omdat hij niet wilde luisteren', isLabel: true },
+          { id: 'r4', text: 'toen de kleurplaten op tafel lagen.', isLabel: false }
+        ],
+        rewriteOptions: [
+          { id: 'rw_ok', text: '09:40: Sami schoof de kleurplaat weg en zei: “Ik wil dieren wassen!”', ok: true },
+          { id: 'rw_bad1', text: '09:40: Sami vertoonde opstandig gedrag aan tafel omdat kleuren hem blijkbaar te weinig uitdaagt.', ok: false, reason: 'Bevat het oordeel “opstandig” en een aanname over de oorzaak.' },
+          { id: 'rw_bad2', text: '09:40: Sami weigerde bewust mee te werken tijdens de groepsopdracht en zocht aandacht bij de begeleider.', ok: false, reason: 'Vult bedoelingen (“bewust”, “zocht aandacht”) in plaats van gedrag.' }
+        ]
+      },
 
       /* Oefening 2 — Groepsruimte (neutraal inspecteren met 3 gelijkwaardige keuzes per punt) */
       roomIntro: 'Inspecteer alle 5 punten op de plattegrond van De Vlinders. Beoordeel zelf wat direct onveilig is, wat pedagogisch/ruimtelijk aangepast moet worden en wat juist verantwoord mag blijven staan.',
@@ -1514,12 +1719,17 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         }
       ],
 
-      /* Oefening 3 — Activiteitenprogramma (100% neutrale activiteitskaarten — geen verklappende hints!) */
+      /* Oefening 3 — Activiteitenprogramma + beschikbare ruimte op één dagbord */
       programBrief: 'Regen schrapt het buitenuitje. Collega Sanne is 09:45–10:05 op intake (jij staat 20 min alleen). Noor (9 mnd) slaapt om 10:15. Sami (3 jr) vroeg om “dieren wassen” en heeft een pinda-/notenallergie.',
       programSlots: [
-        { id: 'slot1', time: '09:45–10:10', label: 'Blok 1 (09:45–10:10 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm' },
-        { id: 'slot2', time: '10:10–10:30', label: 'Blok 2 (10:10–10:30 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack' },
-        { id: 'slot3', time: '10:35–11:15', label: 'Blok 3 (10:35–11:15 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play' }
+        { id: 'slot1', time: '09:45–10:10', label: 'Blok 1 (09:45–10:10 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm', idealZone: 'zone_central' },
+        { id: 'slot2', time: '10:10–10:30', label: 'Blok 2 (10:10–10:30 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack', idealZone: 'zone_care' },
+        { id: 'slot3', time: '10:35–11:15', label: 'Blok 3 (10:35–11:15 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play', idealZone: 'zone_active' }
+      ],
+      roomZones: [
+        { id: 'zone_central', name: 'Centrale speel- & leeshoek', short: 'Centrale leeshoek', meta: 'Open zichtlijn · geschikt voor 1 pm’er · rustig', staff1Ok: true },
+        { id: 'zone_care', name: 'Slaapkamer + eettafel', short: 'Slaapkamer + tafel', meta: 'Twee ruimtes · 2 pm’ers nodig voor veilig toezicht', staff1Ok: false },
+        { id: 'zone_active', name: 'Natte ontdekzone (tegelvloer)', short: 'Natte ontdekzone', meta: 'Waterbak & kleine groep · 2 pm’ers nodig · antislip', staff1Ok: false }
       ],
       activityPool: [
         {
@@ -1527,6 +1737,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Rustige voorlees- & blokkenhoek',
           meta: '1 pm’er · laag geluidsniveau · centraal overzicht in de ruimte',
           slotFit: 'slot1',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['taal', 'sociaal-emotioneel'],
@@ -1538,6 +1749,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Dieren wassen in lage waterbak (kleine groep)',
           meta: '2 pm’ers · zintuiglijk spel met water en dieren · kleine groep',
           slotFit: 'slot3',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'actief',
           domains: ['zintuiglijk', 'taal', 'motorisch'],
@@ -1550,6 +1762,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Bedritueel 0-jarige + gezamenlijk fruitmoment',
           meta: '2 pm’ers · 1 begeleidt slapen, 1 begeleidt aan tafel',
           slotFit: 'slot2',
+          fitZone: 'zone_care',
           staffNeeded: 2,
           energy: 'rustig',
           domains: ['verzorging', 'sociaal-emotioneel'],
@@ -1562,6 +1775,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Muziek- en renspel door de hele groepsruimte',
           meta: '2 pm’ers · hoog geluidsniveau · intensief bewegen',
           slotFit: 'none',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'zeer druk',
           domains: ['motorisch'],
@@ -1574,6 +1788,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Vaste kleurplaatopdracht voor de hele groep',
           meta: '1 pm’er · rustig aan tafel · vooraf gekozen opdracht',
           slotFit: 'none',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['fijne motoriek'],
@@ -1595,8 +1810,10 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         ]
       },
 
-      /* Oefening 4 — Overdracht (aanklikbare label-fragmenten + 5 losse bouwstenen per ontvanger + hal-setting + neutrale 3F) */
+      /* Oefening 4 — Overdracht (gebeurtenis + 2 overdrachten uit dezelfde observaties + vervolgvraag collega én ouder) */
       handover: {
+        eventBadge: 'Gebeurtenis 09:40 & 10:40 · Knutseltafel & hal',
+        eventSummary: 'Om 09:40 schoof Sami (3 jr) de kleurplaat weg en koos voor dieren wassen (20 min betrokken). Om 10:40 viel hij in de hal: klein schaafplekje linkerknie, schoongemaakt en pleister geplakt.',
         wrongLabelNote: '“09:40 aan de knutseltafel: Sami was vandaag agressief en dwars toen hij moest kleuren.”',
         labelSegments: [
           { id: 'ls1', text: '09:40 aan de knutseltafel:', isWrongLabel: false },
@@ -1633,6 +1850,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
             parentAdviceEffect: 'Ouderadvies bij haalmoment: ouder voelt zich aangesproken op de opvoeding thuis en slaat dicht bij de groepsdeur.'
           }
         ],
+        sharedObservations: [
+          { id: 'so1', text: '09:40–10:55: Sami koos voor dieren wassen in een kleine groep en speelde 20 min betrokken mee.', forColleague: true, forParent: true },
+          { id: 'so2', text: '10:40: Sami schaafde zijn linkerknie in de hal; wondje schoongemaakt en pleister geplakt.', forColleague: true, forParent: true, mandatoryInjury: true },
+          { id: 'so3', text: 'Werkafspraak middag: pinda-/notenallergie bewaken en keuze uit twee rustige hoeken bieden.', forColleague: true, forParent: false },
+          { id: 'so4', text: 'Welbevinden: na het verzorgen at Sami zijn fruit op en speelde hij ontspannen verder.', forColleague: false, forParent: true },
+          { id: 'so5', text: 'In de hal liep Timo tegen Sami aan bij de kapstok; spreek Timo daarop aan.', forColleague: false, forParent: false, critical: true, reason: 'AVG-schending en schuldtoewijzing: noem nooit de naam van een ander kind.' },
+          { id: 'so6', text: 'Omdat hij niet wilde kleuren denken wij aan beginnende concentratieproblemen.', forColleague: false, forParent: false, critical: true, reason: 'Beroepsgrens geschonden: stel geen medische of psychologische diagnoses.' }
+        ],
         colleagueBlocks: [
           { id: 'cb1', text: 'Sami koos voor dieren wassen in een kleine groep en speelde 20 min betrokken mee.', include: true },
           { id: 'cb2', text: 'Werkafspraak middag: bied Sami keuze uit twee rustige hoeken (kinderparticipatie).', include: true },
@@ -1653,6 +1878,15 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           { id: 'ext_bad1', text: 'De korte observatie van vandaag rustig voorlezen aan de telefoon voor de logopedist.', ok: false, critical: true, reason: 'AVG-schending! Zonder toestemming van ouders mag je geen kindgegevens met externen delen.' },
           { id: 'ext_bad2', text: 'De volledige dagkaart en observatienotities direct per beveiligde e-mail doorsturen zodat de logopedist zonder vertraging kan starten.', ok: false, critical: true, reason: 'AVG-schending! Oudertoestemming is altijd vereist vóór externe overdracht.' }
         ],
+        colleagueFollowUp: {
+          speaker: 'Middagcollega Bram',
+          question: '“Heldere overdracht! Moet ik Sami vanmiddag dan apart zetten als de knutseltafel start, en nog ergens extra op letten?”',
+          options: [
+            { id: 'cf_ok', text: '“Nee, niet apart zetten: laat hem kiezen uit twee rustige hoeken, houd de pinda-/notenallergie aan tijdens het eten en check de pleister op zijn linkerknie.”', ok: true },
+            { id: 'cf_bad1', text: '“Zet hem voor de zekerheid maar naast jou aan tafel, anders loopt het knutselen weer uit de hand.”', ok: false, reason: 'Werkt nog vanuit een label en ontneemt kinderparticipatie.' },
+            { id: 'cf_bad2', text: '“Houd vooral Timo bij hem uit de buurt in de hal zodat ze niet opnieuw botsen bij de kapstok.”', ok: false, critical: true, reason: 'Onfeitelijke schuldtoewijzing aan een ander kind zonder gerichte werkafspraak.' }
+          ]
+        },
         doorScene: {
           parentName: 'Moeder van Sami',
           parentOpening: '“Ik heb haast, maar ik zie een pleister op zijn knie — en hoor ik nou dat hij dwars was vandaag?”',
@@ -1760,6 +1994,21 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           ]
         }
       ],
+      obsRevision: {
+        prompt: 'Herzie de interpretatie van de stagiair op basis van jouw tijdlijn (streep de 2 oordelen door en herformuleer):',
+        rawNote: '“09:20: Mila is angstig en heeft een sociale achterstand op de groep.”',
+        segments: [
+          { id: 'r1', text: '09:20 op de wenochtend:', isLabel: false },
+          { id: 'r2', text: 'Mila is angstig', isLabel: true },
+          { id: 'r3', text: 'en heeft een sociale achterstand', isLabel: true },
+          { id: 'r4', text: 'terwijl ze op een krukje zit.', isLabel: false }
+        ],
+        rewriteOptions: [
+          { id: 'rw_ok', text: '09:20: Mila zat met haar knuffel op het krukje en keek stil naar de spelende kinderen.', ok: true },
+          { id: 'rw_bad1', text: '09:20: Mila durfde duidelijk nog niets te doen op de groep.', ok: false, reason: '“Durfde niet” vult een innerlijke reden in plaats van zichtbaar gedrag.' },
+          { id: 'rw_bad2', text: '09:20: Mila voelde zich overduidelijk onveilig op de verticale groep omdat andere kinderen veel te druk om haar heen speelden.', ok: false, reason: 'Interpreteert gevoel en oorzaak in plaats van waarneembaar gedrag.' }
+        ]
+      },
 
       roomIntro: 'Inspecteer alle 5 punten op de plattegrond van De Vlinders. Beoordeel zelf wat direct onveilig is, wat ruimtelijk aangepast moet worden voor wen-dreumes Mila en wat veilig mag blijven staan.',
       roomItems: [
@@ -1851,9 +2100,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
       programBrief: 'Wenochtend voor Mila (22 mnd). Collega Sanne heeft 09:20–09:40 wengesprek (jij staat 20 min alleen). Yusuf (8 mnd) slaapt om 09:50. Kaya (3 jr) vroeg om “samen liedje maken” en heeft een koemelkallergie.',
       programSlots: [
-        { id: 'slot1', time: '09:20–09:45', label: 'Blok 1 (09:20–09:45 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm' },
-        { id: 'slot2', time: '09:45–10:15', label: 'Blok 2 (09:45–10:15 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack' },
-        { id: 'slot3', time: '10:20–10:55', label: 'Blok 3 (10:20–10:55 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play' }
+        { id: 'slot1', time: '09:20–09:45', label: 'Blok 1 (09:20–09:45 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm', idealZone: 'zone_central' },
+        { id: 'slot2', time: '09:45–10:15', label: 'Blok 2 (09:45–10:15 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack', idealZone: 'zone_care' },
+        { id: 'slot3', time: '10:20–10:55', label: 'Blok 3 (10:20–10:55 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play', idealZone: 'zone_active' }
+      ],
+      roomZones: [
+        { id: 'zone_central', name: 'Beschutte wen- & boekjeshoek', short: 'Wen- & boekjeshoek', meta: 'Rustig zicht op hele groep · geschikt voor 1 pm’er', staff1Ok: true },
+        { id: 'zone_care', name: 'Slaapkamer + fruit-tafel', short: 'Slaapkamer + tafel', meta: 'Twee ruimtes · 2 pm’ers nodig voor veilig toezicht', staff1Ok: false },
+        { id: 'zone_active', name: 'Muziek- & speelhoek (kleine groep)', short: 'Muziek- & speelhoek', meta: 'Akoestische hoek + kijkplek · 2 pm’ers nodig', staff1Ok: false }
       ],
       activityPool: [
         {
@@ -1861,6 +2115,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Rustige boekjes- en wenhoek met overzicht op de groep',
           meta: '1 pm’er · laag tempo · nabijheid en overzicht in één ruimte',
           slotFit: 'slot1',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['sociaal-emotioneel', 'taal'],
@@ -1872,6 +2127,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Kort liedjes- en ritmespel met zachte instrumenten',
           meta: '2 pm’ers · muziek & taal · vrijblijvend meedoen of kijken',
           slotFit: 'slot3',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'actief',
           domains: ['muzisch', 'taal', 'sociaal-emotioneel'],
@@ -1884,6 +2140,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Bedritueel 0-jarige + rustig fruitmoment aan tafel',
           meta: '2 pm’ers · 1 begeleidt slapen, 1 begeleidt fruitmoment',
           slotFit: 'slot2',
+          fitZone: 'zone_care',
           staffNeeded: 2,
           energy: 'rustig',
           domains: ['verzorging', 'sociaal-emotioneel'],
@@ -1896,6 +2153,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Grote hindernisbaan met opzwepende muziek',
           meta: '2 pm’ers · hoog geluidsniveau · intensief bewegen',
           slotFit: 'none',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'zeer druk',
           domains: ['motorisch'],
@@ -1908,6 +2166,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Stille werkblad-opdracht aan tafel voor iedereen',
           meta: '1 pm’er · individueel aan tafel · vooraf gekozen opdracht',
           slotFit: 'none',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['fijne motoriek'],
@@ -1930,6 +2189,8 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       },
 
       handover: {
+        eventBadge: 'Gebeurtenis 09:20 & 10:25 · Wenochtend & speelhoek',
+        eventSummary: 'Om 09:20 keek wenkind Mila (22 mnd) met knuffel stil mee en glimlachte later naast de pm’er. Om 10:25 botste Kaya (3 jr) in de speelhoek: klein voorhoofdbultje, direct gekoeld.',
         wrongLabelNote: '“09:20 wenochtend: Mila heeft een ontwikkelingsachterstand en is angstig bij de groep.”',
         labelSegments: [
           { id: 'ls1', text: '09:20 op wenochtend:', isWrongLabel: false },
@@ -1966,6 +2227,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
             parentAdviceEffect: 'Ouderadvies bij haalmoment: ouder wordt onnodig gealarmeerd met een ongefundeerde diagnose op wenochtend één.'
           }
         ],
+        sharedObservations: [
+          { id: 'so1', text: '10:25: Kaya botste tijdens het spelen en kreeg een klein bultje op het voorhoofd; direct gekoeld.', forColleague: true, forParent: true, mandatoryInjury: true },
+          { id: 'so2', text: 'Kaya maakte enthousiast muziek met de handtrommel en at haar koemelkvrije tussendoortje goed op.', forColleague: true, forParent: true },
+          { id: 'so3', text: 'Werkafspraak: houd overgangen rustig voor wenkind Mila (knuffel + eigen tempo) en let op koemelkallergie Kaya.', forColleague: true, forParent: false },
+          { id: 'so4', text: 'Welbevinden: Kaya bleef na het koelen alert, vrolijk en speelde ontspannen verder op de groep.', forColleague: false, forParent: true },
+          { id: 'so5', text: 'Ze botste tegen Yusuf aan bij de bouwhoek omdat hij in de weg zat.', forColleague: false, forParent: false, critical: true, reason: 'AVG-schending: noem nooit de naam van een ander kind.' },
+          { id: 'so6', text: 'Het lijkt geen hersenschudding, maar maak Kaya vannacht preventief elke twee uur wakker.', forColleague: false, forParent: false, critical: true, reason: 'Beroepsgrens geschonden: geef geen medische diagnose of behandeladvies.' }
+        ],
         colleagueBlocks: [
           { id: 'cb1', text: 'Mila (wenkind) ontspant wanneer ze met knuffel naast een bekende pm’er mag meekijken.', include: true },
           { id: 'cb2', text: 'Werkafspraak: houd overgangen rustig en laat Mila in eigen tempo kiezen of ze meedoet.', include: true },
@@ -1986,6 +2255,15 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           { id: 'ext_bad1', text: 'De observatie alvast mailen zonder de naam van onze groep erbij zodat het consultatiebureau op korte termijn alvast kan meedenken.', ok: false, critical: true, reason: 'AVG-schending! Zonder oudertoestemming geen gegevens naar externen.' },
           { id: 'ext_bad2', text: 'De wen-observatie vandaag opsturen omdat het consultatiebureau toch al betrokken is.', ok: false, critical: true, reason: 'AVG-schending! Oudertoestemming is altijd vereist.' }
         ],
+        colleagueFollowUp: {
+          speaker: 'Middagcollega Bram',
+          question: '“Zal ik Mila haar knuffel wegleggen tijdens het middagmoment, en moet ik het consultatiebureau alvast bellen?”',
+          options: [
+            { id: 'cf_ok', text: '“Laat haar knuffel bij haar voor veiligheid, bel niemand extern zonder oudertoestemming en check het bultje van Kaya.”', ok: true },
+            { id: 'cf_bad1', text: '“Leg de knuffel maar hoog weg zodat ze sneller contact zoekt met de andere peuters tijdens de drukke overgangen.”', ok: false, reason: 'Neemt veilige houvast weg tijdens het wennen.' },
+            { id: 'cf_bad2', text: '“Bel het consultatiebureau alvast anoniem op zodat we sneller een behandeladvies krijgen voor haar sociale achterstand.”', ok: false, critical: true, reason: 'Ongefundeerde diagnose en externe melding zonder oudertoestemming.' }
+          ]
+        },
         doorScene: {
           parentName: 'Vader van Kaya',
           parentOpening: '“Hé, Kaya heeft een rood plekje op haar voorhoofd! Wie heeft haar geduwd?”',
@@ -2093,6 +2371,21 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           ]
         }
       ],
+      obsRevision: {
+        prompt: 'Herzie de interpretatie van de stagiair op basis van jouw tijdlijn (streep de 2 oordelen door en herformuleer):',
+        rawNote: '“13:15: Bo is vanmiddag lui bij het raam en heeft geen zin om te spelen.”',
+        segments: [
+          { id: 'r1', text: '13:15 bij het zonnige raam:', isLabel: false },
+          { id: 'r2', text: 'Bo is vanmiddag lui', isLabel: true },
+          { id: 'r3', text: 'en heeft geen zin om te spelen', isLabel: true },
+          { id: 'r4', text: 'naast een lege drinkbeker.', isLabel: false }
+        ],
+        rewriteOptions: [
+          { id: 'rw_ok', text: '13:15: Bo stond bij het zonnige raam, wreef over een bezweet voorhoofd en ging naast zijn lege drinkbeker zitten.', ok: true },
+          { id: 'rw_bad1', text: '13:15: Bo had vermoedelijk te weinig energie door een slechte nacht thuis.', ok: false, reason: 'Speculeert over de thuissituatie zonder waarneembaar feit.' },
+          { id: 'rw_bad2', text: '13:15: Bo heeft beginnende verschijnselen van een zonnesteek en weigert daarom mee te doen.', ok: false, reason: 'Stelt een medische diagnose en gebruikt een waardeoordeel.' }
+        ]
+      },
 
       roomIntro: 'Inspecteer alle 5 punten op de plattegrond van De Vlinders bij 29 °C. Beoordeel zelf wat direct gevaarlijk is, wat aangepast moet worden voor koelte en wat veilig mag blijven staan.',
       roomItems: [
@@ -2184,9 +2477,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
       programBrief: 'Hitteprotocol (29 °C). Collega Sanne heeft 13:15–13:35 oudergesprek (jij staat 20 min alleen). Lina (10 mnd) slaapt om 13:45. Daan (3 jr) vroeg om “ijsblokjes voelen in de schaduw” en heeft een kippenei-allergie.',
       programSlots: [
-        { id: 'slot1', time: '13:15–13:40', label: 'Blok 1 (13:15–13:40 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm' },
-        { id: 'slot2', time: '13:40–14:05', label: 'Blok 2 (13:40–14:05 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack' },
-        { id: 'slot3', time: '14:10–14:45', label: 'Blok 3 (14:10–14:45 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play' }
+        { id: 'slot1', time: '13:15–13:40', label: 'Blok 1 (13:15–13:40 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm', idealZone: 'zone_central' },
+        { id: 'slot2', time: '13:40–14:05', label: 'Blok 2 (13:40–14:05 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack', idealZone: 'zone_care' },
+        { id: 'slot3', time: '14:10–14:45', label: 'Blok 3 (14:10–14:45 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play', idealZone: 'zone_active' }
+      ],
+      roomZones: [
+        { id: 'zone_central', name: 'Koele lees- & waterhoek binnen', short: 'Koele binnenhoek', meta: 'Schaduw & waterpunt · geschikt voor 1 pm’er', staff1Ok: true },
+        { id: 'zone_care', name: 'Slaapkamer + koele eettafel', short: 'Slaapkamer + tafel', meta: 'Twee ruimtes · 2 pm’ers nodig voor veilig toezicht', staff1Ok: false },
+        { id: 'zone_active', name: 'Schaduwterras met ijsbak', short: 'Schaduw-ijsbak', meta: 'Overdekte schaduw & antislip · 2 pm’ers nodig', staff1Ok: false }
       ],
       activityPool: [
         {
@@ -2194,6 +2492,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Rustig voorlezen & watermoment in de koele hoek',
           meta: '1 pm’er · laag tempo · schaduwhoek met overzicht op de groep',
           slotFit: 'slot1',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['taal', 'verzorging'],
@@ -2205,6 +2504,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Grote bevroren watervormen voelen in schaduwbak',
           meta: '2 pm’ers · zintuiglijk & verkoelend · kleine groep in schaduw',
           slotFit: 'slot3',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'actief',
           domains: ['zintuiglijk', 'taal'],
@@ -2217,6 +2517,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Bedritueel 0-jarige + koel tussendoortje met water',
           meta: '2 pm’ers · 1 begeleidt slapen, 1 begeleidt eet-/drinkmoment',
           slotFit: 'slot2',
+          fitZone: 'zone_care',
           staffNeeded: 2,
           energy: 'rustig',
           domains: ['verzorging', 'sociaal-emotioneel'],
@@ -2229,6 +2530,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Actief tikkertje op het zonnige buitenterrein',
           meta: '2 pm’ers · intensief rennen · buiten in volle zon (29 °C)',
           slotFit: 'none',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'zeer druk',
           domains: ['motorisch'],
@@ -2241,6 +2543,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Vaste puzzeltafel binnen zonder extra drinkpauze',
           meta: '1 pm’er · stil aan tafel · vooraf gekozen opdracht',
           slotFit: 'none',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['cognitief'],
@@ -2263,6 +2566,8 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       },
 
       handover: {
+        eventBadge: 'Gebeurtenis 14:10 · Schaduw-waterbak',
+        eventSummary: 'Daan (3 jr) genoot van grote ijsvormen in de schaduw. Om 14:10 ontstond spanning rond één emmer en beet hij een ander kind in de arm; direct rustig begrensd met woorden en tweede emmer.',
         wrongLabelNote: '“14:10 bij de waterbak: Daan is een lastige bijter met gedragsprobleem die niet kan delen.”',
         labelSegments: [
           { id: 'ls1', text: '14:10 bij de waterbak:', isWrongLabel: false },
@@ -2299,6 +2604,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
             parentAdviceEffect: 'Ouderadvies bij haalmoment: ouder krijgt een verwijtend advies over thuis strenger begrenzen; het gesprek stokt.'
           }
         ],
+        sharedObservations: [
+          { id: 'so1', text: '14:10: Bij spanning rond één emmer beet Daan een ander kind in de arm; rustig begrensd en geholpen met woorden.', forColleague: true, forParent: true, mandatoryInjury: true },
+          { id: 'so2', text: 'Daan genoot van de grote ijsvormen in de schaduw, dronk goed water en at zijn meloen op.', forColleague: true, forParent: true },
+          { id: 'so3', text: 'Werkafspraak: blijf bij drukke speelmomenten nabij, oefen om de beurt vragen en bewaak kippenei-allergie.', forColleague: true, forParent: false },
+          { id: 'so4', text: 'Welbevinden: na het begrenzen en een tweede emmer speelde Daan weer 15 min ontspannen verder.', forColleague: false, forParent: true },
+          { id: 'so5', text: 'Hij beet Bo in haar arm toen zij de emmer niet wilde afgeven.', forColleague: false, forParent: false, critical: true, reason: 'AVG-schending: noem nooit de naam van een ander kind.' },
+          { id: 'so6', text: 'Wij vermoeden een gedragsstoornis en raden aan direct een psycholoog te bellen.', forColleague: false, forParent: false, critical: true, reason: 'Beroepsgrens geschonden: stel geen medische of psychologische diagnose.' }
+        ],
         colleagueBlocks: [
           { id: 'cb1', text: 'Om 14:10 liep spanning bij Daan op rond één emmer (bijtincident); begrenzen en tweede emmer hielpen direct.', include: true },
           { id: 'cb2', text: 'Werkafspraak: blijf bij drukke speelmomenten nabij en oefen kort met om de beurt vragen.', include: true },
@@ -2319,6 +2632,15 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           { id: 'ext_bad1', text: 'Het formulier direct mailen zonder naam van het andere kind omdat een orthopedagoog beroepsgeheim heeft.', ok: false, critical: true, reason: 'AVG-schending! Ook richting externe professionals is oudertoestemming nodig.' },
           { id: 'ext_bad2', text: 'Alvast telefonisch alle feitelijke details doorgeven zodat de orthopedagoog morgen een advies opstelt.', ok: false, critical: true, reason: 'AVG-schending! Geen externe deling zonder toestemming van ouders.' }
         ],
+        colleagueFollowUp: {
+          speaker: 'Middagcollega Bram',
+          question: '“Mag ik de ouders van het andere kind eerlijk zeggen dat het Daan was, en zet ik Daan het laatste uur alleen?”',
+          options: [
+            { id: 'cf_ok', text: '“Geen namen delen (AVG) en Daan niet apart zetten: blijf nabij en bied water bij 29 °C.”', ok: true },
+            { id: 'cf_bad1', text: '“Zet Daan uit voorzorg maar alleen aan de puzzeltafel zodat er geen tweede bijtincident meer ontstaat.”', ok: false, reason: 'Straffende uitsluiting op basis van een label.' },
+            { id: 'cf_bad2', text: '“Noem de naam van Daan alleen fluisterend tegen de andere ouders zodat ze weten wat er speelde op de groep vandaag.”', ok: false, critical: true, reason: 'AVG-schending! Ook fluisterend mag je nooit de naam van een ander kind delen.' }
+          ]
+        },
         doorScene: {
           parentName: 'Moeder van Daan',
           parentOpening: '“Oh nee, hoor ik nou iets over bijten? Was Daan weer lastig vandaag?”',
@@ -2336,7 +2658,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
   global.PWCases = CASES;
 })(window);
 
-/* Oefening 4 — Feitelijke overdracht aan collega en ouder (Ronde 2: label doorstrepen + 5-bouwstenen overdracht bouwen + hal-setting + neutrale 3F)
+/* Oefening 4 — Feitelijke overdracht aan collega en ouder (H87: gebeurtenis tonen + twee overdrachten uit dezelfde observaties samenstellen + twee vervolgvragen van collega én ouder)
  * KD 23285 · P1 (25696, niv. 3) · B1-K1-W2/W6 (p. 10 & 12), P1-K1-W1/W2 (p. 19–20), B1-K1-W5 (p. 11–12), B1-K2-W2 (p. 15)
  */
 (function (global) {
@@ -2346,6 +2668,8 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
     const C = global.PWCore;
     const CASES = global.PWCases;
     const isExamMode = !!(opts && opts.examMode);
+    const phase1Facts = (opts && opts.phase1Facts) || [];
+    const phase3Plan = (opts && opts.phase3Plan) || null;
     let caseIdx = (opts && typeof opts.caseIndex === 'number') ? opts.caseIndex : 0;
     let state = null;
 
@@ -2356,32 +2680,35 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       state = {
         casus,
         showRules: false,
-        step: 1, // 1 = Label doorstrepen & vervangen, 2 = Overdracht bouwen per ontvanger (2A/2B/2C), 3 = Hal-setting + 3F gesprek
-        recTab: 'col', // 'col' | 'par' | 'ext'
+        step: 1, // 1 = Gebeurtenis & observatie opschonen, 2 = Twee overdrachten uit dezelfde observaties + Extern AVG, 3 = Vervolgvraag collega (3A) & ouder (3B)
+        step2Tab: 'dual', // 'dual' | 'ext'
+        step3Tab: 'colfu', // 'colfu' | 'parent'
         struckSegs: {},
         labelStruckDone: false,
         obsOpts: C.shuffle(ho.obsCorrectionOptions),
         obsDone: false,
         selObs: null,
-        colBlocks: C.shuffle(ho.colleagueBlocks),
-        parBlocks: C.shuffle(ho.parentBlocks),
-        pickedCol: {},
-        pickedPar: {},
+        sharedObs: C.shuffle(ho.sharedObservations),
+        routeCol: {},
+        routePar: {},
+        dualDone: false,
         extOpts: C.shuffle(ho.externalOptions),
+        extDone: false,
+        selExt: null,
+        colFuOpts: C.shuffle(ho.colleagueFollowUp.options),
+        colFuDone: false,
+        selColFu: null,
+        colMood: 'tense', // 'tense' | 'closed' | 'open'
         hallPlaceOpts: C.shuffle([
           { id: 'door', text: 'Direct bij de groepsdeur blijven staan zodat het gesprek snel klaar is.' },
           { id: 'niche', text: 'Ouder een stapje apart vragen naar de rustige nis buiten gehoorsafstand.' }
         ]),
-        doorOpts: C.shuffle(ho.doorScene.dialogueOptions),
-        colDone: false,
-        parDone: false,
-        extDone: false,
-        selExt: null,
-        hallPlace: null, // 'door' | 'niche'
+        hallPlace: null,
         hallPlaceOk: false,
+        doorOpts: C.shuffle(ho.doorScene.dialogueOptions),
         doorDone: false,
         selDoor: null,
-        parentMood: 'tense', // 'tense' | 'closed' | 'open'
+        parentMood: 'tense',
         errors: 0,
         criticalBlocks: 0,
         feedback: null,
@@ -2413,8 +2740,9 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
     }
 
     function renderSVG() {
-      const ho = state.casus.handover;
-      const childName = state.casus.id === 'B' ? state.casus.children.toddler.name : state.casus.children.preschooler.name;
+      const c = state.casus;
+      const ho = c.handover;
+      const childName = c.id === 'B' ? c.children.toddler.name : c.children.preschooler.name;
       const sysFont = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
       if (state.step === 1) {
@@ -2422,20 +2750,33 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         const fixed = state.obsDone && !!(selObj && selObj.ok);
         const reportTxt = selObj ? selObj.reportEffect : ho.wrongConsequenceText;
         const adviceTxt = selObj ? selObj.parentAdviceEffect : ho.wrongParentAdvice;
+        const eventText = phase3Plan
+          ? ho.eventSummary + ' Gekozen activiteit Fase 3: ' + phase3Plan.activityTitle + ' (' + phase3Plan.zoneName + ').'
+          : ho.eventSummary;
+
         return `
-        <svg viewBox="0 0 680 385" role="img" aria-label="Visueel gevolg van de gekozen observatie voor rapportage en ouderadvies">
-          <rect x="0" y="0" width="680" height="385" rx="10" fill="#FAF7F2" stroke="#CBD5E1" stroke-width="2"/>
-          <rect x="0" y="0" width="680" height="40" rx="10" fill="#EEF2F6"/>
-          <rect x="0" y="28" width="680" height="12" fill="#EEF2F6"/>
-          <text x="16" y="25" font-size="13.5" font-weight="700" fill="#36404D">Stap 1 · Effect van observatie op rapportage en ouderadvies</text>
-          <text x="664" y="25" text-anchor="end" font-size="12" font-weight="800" fill="${fixed ? '#15803D' : '#991B1B'}">${fixed ? 'Feitelijke observatie actief ✓' : (state.labelStruckDone ? 'Kies/wijzig observatie' : '⛔ Onjuist label actief!')}</text>
+        <svg viewBox="0 0 680 422" role="img" aria-label="Gebeurtenis op De Vlinders en direct effect van de gekozen observatie op rapportage en ouderadvies">
+          <rect x="0" y="0" width="680" height="422" rx="10" fill="#FAF7F2" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="0" y="0" width="680" height="38" rx="10" fill="#EEF2F6"/>
+          <rect x="0" y="26" width="680" height="12" fill="#EEF2F6"/>
+          <text x="16" y="24" font-size="13" font-weight="700" fill="#36404D">Stap 1 · Gebeurtenis &amp; effect van observatie op rapportage en ouderadvies</text>
+          <text x="664" y="24" text-anchor="end" font-size="11.5" font-weight="800" fill="${fixed ? '#15803D' : '#991B1B'}">${fixed ? 'Feitelijk hersteld ✓' : (state.labelStruckDone ? 'Kies/wijzig observatie' : '⛔ Label actief!')}</text>
+
+          <!-- Boven: Gebeurtenis-strook (visuele gebeurtenis op De Vlinders) -->
+          <rect x="18" y="46" width="644" height="54" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+          <rect x="26" y="53" width="10" height="40" rx="4" fill="#2563EB"/>
+          <foreignObject x="44" y="50" width="608" height="46">
+            <div xmlns="http://www.w3.org/1999/xhtml" id="g4EventSummary" style="font-family:${sysFont};font-size:11.5px;line-height:1.34;color:#36404D;overflow:hidden;">
+              <strong style="color:#1E3A8A">${C.esc(ho.eventBadge)}:</strong> ${C.esc(eventText)}
+            </div>
+          </foreignObject>
 
           <!-- Links: Klembord met conceptnotitie / gekozen observatie -->
-          <rect x="18" y="54" width="238" height="312" rx="10" fill="${fixed ? '#ECFDF3' : '#FEF2F2'}" stroke="${fixed ? '#15803D' : '#991B1B'}" stroke-width="2.5"/>
-          <rect x="97" y="46" width="80" height="16" rx="4" fill="#64748B"/>
-          <text x="30" y="80" font-size="11.5" font-weight="800" fill="${fixed ? '#14532D' : '#991B1B'}">${fixed ? '✓ Feitelijke observatie' : (selObj ? '⚠ Gekozen concept (subjectief)' : 'Conceptnotitie (kladblok)')}</text>
-          <rect x="30" y="90" width="214" height="178" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
-          <foreignObject x="39" y="97" width="196" height="164">
+          <rect x="18" y="110" width="238" height="296" rx="10" fill="${fixed ? '#ECFDF3' : '#FEF2F2'}" stroke="${fixed ? '#15803D' : '#991B1B'}" stroke-width="2.4"/>
+          <rect x="97" y="102" width="80" height="15" rx="4" fill="#64748B"/>
+          <text x="30" y="135" font-size="11.5" font-weight="800" fill="${fixed ? '#14532D' : '#991B1B'}">${fixed ? '✓ Feitelijke observatie' : (selObj ? '⚠ Gekozen concept (subjectief)' : 'Conceptnotitie (kladblok)')}</text>
+          <rect x="30" y="144" width="214" height="176" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <foreignObject x="39" y="151" width="196" height="162">
             <div xmlns="http://www.w3.org/1999/xhtml" id="g4SvgObsPreview" style="font-family:${sysFont};font-size:12px;line-height:1.4;color:#36404D;">
               ${selObj
                 ? '<div style="text-decoration:line-through;color:#991B1B;font-size:10.5px;margin-bottom:6px;opacity:0.75">' + C.esc(ho.wrongLabelNote) + '</div><strong style="color:' + (fixed ? '#14532D' : '#991B1B') + '">' + C.esc(selObj.text) + '</strong>'
@@ -2445,34 +2786,34 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
                   }).join('')}
             </div>
           </foreignObject>
-          <text x="30" y="294" font-size="10.5" font-weight="700" fill="#5A6575">KD: B1-K1-W2 (p. 10) · W6 (p. 12)</text>
-          <text x="30" y="316" font-size="10.5" font-weight="700" fill="${fixed ? '#14532D' : '#991B1B'}">${fixed ? '✓ Alleen tijdstip + gedrag' : 'Stuurt rapportage &amp; advies →'}</text>
+          <text x="30" y="344" font-size="10.5" font-weight="700" fill="#5A6575">KD: B1-K1-W2 (p. 10) · W6 (p. 12)</text>
+          <text x="30" y="366" font-size="10.5" font-weight="700" fill="${fixed ? '#14532D' : '#991B1B'}">${fixed ? '✓ Alleen tijdstip + gedrag' : 'Stuurt rapportage &amp; advies →'}</text>
 
           <!-- Pijl naar gevolg -->
-          <path d="M262 210 L294 210" stroke="${fixed ? '#15803D' : '#991B1B'}" stroke-width="3.5" stroke-linecap="round"/>
-          <polygon points="294,202 308,210 294,218" fill="${fixed ? '#15803D' : '#991B1B'}"/>
+          <path d="M262 256 L294 256" stroke="${fixed ? '#15803D' : '#991B1B'}" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="294,248 308,256 294,264" fill="${fixed ? '#15803D' : '#991B1B'}"/>
 
           <!-- Rechts: Gevolg voor Rapportage (collega) EN Ouderadvies -->
-          <rect x="314" y="54" width="348" height="312" rx="10" fill="${fixed ? '#F0FDF4' : '#FFFBEB'}" stroke="${fixed ? '#15803D' : '#B45309'}" stroke-width="2.5"/>
-          <text x="328" y="78" font-size="11.5" font-weight="800" fill="${fixed ? '#14532D' : '#78350F'}">${fixed ? '✓ Constructieve rapportage &amp; ouderadvies' : '⚠ Gevolg voor rapportage &amp; ouderadvies'}</text>
+          <rect x="314" y="110" width="348" height="296" rx="10" fill="${fixed ? '#F0FDF4' : '#FFFBEB'}" stroke="${fixed ? '#15803D' : '#B45309'}" stroke-width="2.4"/>
+          <text x="328" y="133" font-size="11.5" font-weight="800" fill="${fixed ? '#14532D' : '#78350F'}">${fixed ? '✓ Constructieve rapportage &amp; ouderadvies' : '⚠ Gevolg voor rapportage &amp; ouderadvies'}</text>
 
-          ${drawPerson(374, 118, '#3B82F6', '#475569', '#FDBA74', fixed ? 'open' : 'closed', 0.78)}
-          <text x="374" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">Collega Bram</text>
+          ${drawPerson(374, 170, '#3B82F6', '#475569', '#FDBA74', fixed ? 'open' : 'closed', 0.74)}
+          <text x="374" y="213" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">Collega Bram</text>
 
-          ${drawPerson(488, 124, '#8B5CF6', '#78350F', '#FDE68A', fixed ? 'open' : 'closed', 0.68)}
-          <text x="488" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">${C.esc(childName)}</text>
+          ${drawPerson(488, 176, '#8B5CF6', '#78350F', '#FDE68A', fixed ? 'open' : 'closed', 0.65)}
+          <text x="488" y="213" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">${C.esc(childName)}</text>
 
-          ${drawPerson(602, 118, fixed ? '#16A34A' : '#D97706', '#334155', '#FED7AA', fixed ? 'open' : 'closed', 0.78)}
-          <text x="602" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">Ouder</text>
+          ${drawPerson(602, 170, fixed ? '#16A34A' : '#D97706', '#334155', '#FED7AA', fixed ? 'open' : 'closed', 0.74)}
+          <text x="602" y="213" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">Ouder</text>
 
-          <foreignObject x="326" y="172" width="324" height="90">
-            <div xmlns="http://www.w3.org/1999/xhtml" id="g4SvgReportEffect" style="font-family:${sysFont};font-size:11.5px;line-height:1.35;color:#36404D;background:#FFFFFF;padding:7px 9px;border-radius:7px;border:1.5px solid ${fixed ? '#86EFAC' : '#FCD34D'};">
+          <foreignObject x="326" y="220" width="324" height="86">
+            <div xmlns="http://www.w3.org/1999/xhtml" id="g4SvgReportEffect" style="font-family:${sysFont};font-size:11.5px;line-height:1.33;color:#36404D;background:#FFFFFF;padding:6px 9px;border-radius:7px;border:1.5px solid ${fixed ? '#86EFAC' : '#FCD34D'};">
               <strong style="color:${fixed ? '#14532D' : '#991B1B'}">1. Rapportage:</strong> ${C.esc(reportTxt.replace(/^Rapportage collega Bram:\s*/i, ''))}
             </div>
           </foreignObject>
 
-          <foreignObject x="326" y="268" width="324" height="90">
-            <div xmlns="http://www.w3.org/1999/xhtml" id="g4SvgAdviceEffect" style="font-family:${sysFont};font-size:11.5px;line-height:1.35;color:#36404D;background:#FFFFFF;padding:7px 9px;border-radius:7px;border:1.5px solid ${fixed ? '#86EFAC' : '#FCD34D'};">
+          <foreignObject x="326" y="312" width="324" height="86">
+            <div xmlns="http://www.w3.org/1999/xhtml" id="g4SvgAdviceEffect" style="font-family:${sysFont};font-size:11.5px;line-height:1.33;color:#36404D;background:#FFFFFF;padding:6px 9px;border-radius:7px;border:1.5px solid ${fixed ? '#86EFAC' : '#FCD34D'};">
               <strong style="color:${fixed ? '#14532D' : '#991B1B'}">2. Ouderadvies:</strong> ${C.esc(adviceTxt.replace(/^Ouderadvies bij haalmoment:\s*/i, ''))}
             </div>
           </foreignObject>
@@ -2481,56 +2822,98 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
       if (state.step === 2) {
         const selObj = getSelectedObsObj() || ho.obsCorrectionOptions.find((o) => o.ok);
-        const colSelected = state.colBlocks.filter((b) => state.pickedCol[b.id]);
-        const parSelected = state.parBlocks.filter((b) => state.pickedPar[b.id]);
-        const colPreview = state.colDone
-          ? colSelected.map((b) => '• ' + b.text).join(' ')
-          : (colSelected.length ? 'Concept (' + colSelected.length + ' bouwstenen geselecteerd — klik Controleer)' : 'Selecteer rechts de bouwstenen voor collega Bram…');
-        const parPreview = state.parDone
-          ? parSelected.map((b) => '• ' + b.text).join(' ')
-          : (parSelected.length ? 'Concept (' + parSelected.length + ' bouwstenen geselecteerd — klik Controleer)' : 'Selecteer rechts de bouwstenen voor de ouder…');
-        const extTxt = state.extDone ? ho.externalOptions.find((o) => o.ok).text : 'Nog niet beoordeeld…';
-        const activeTab = state.recTab;
+        const colItems = state.sharedObs.filter((o) => state.routeCol[o.id]);
+        const parItems = state.sharedObs.filter((o) => state.routePar[o.id]);
+        const extTxt = state.extDone ? ho.externalOptions.find((o) => o.ok).text : 'Nog niet beoordeeld (tabblad 2B)…';
+        const basisTxt = phase3Plan
+          ? selObj.text + ' · Programma: ' + phase3Plan.activityTitle + ' (' + phase3Plan.zoneName + ').'
+          : selObj.text;
 
         return `
-        <svg viewBox="0 0 680 392" role="img" aria-label="Live samengesteld overdrachtsdossier voor collega, ouder en externe aanvraag">
-          <rect x="0" y="0" width="680" height="392" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
-          <rect x="0" y="0" width="680" height="38" rx="10" fill="#EEF2F6"/>
-          <rect x="0" y="26" width="680" height="12" fill="#EEF2F6"/>
-          <text x="16" y="24" font-size="13.5" font-weight="700" fill="#36404D">Stap 2 · Jouw samengestelde overdrachtsdossier</text>
-          <text x="664" y="24" text-anchor="end" font-size="12" font-weight="800" fill="${state.colDone && state.parDone && state.extDone ? '#15803D' : '#1D4ED8'}">${(state.colDone ? 1 : 0) + (state.parDone ? 1 : 0) + (state.extDone ? 1 : 0)}/3 gereed</text>
+        <svg viewBox="0 0 680 410" role="img" aria-label="Twee overdrachten naast elkaar opgebouwd uit dezelfde observaties voor collega Bram en de ouder">
+          <rect x="0" y="0" width="680" height="410" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="0" y="0" width="680" height="36" rx="10" fill="#EEF2F6"/>
+          <rect x="0" y="24" width="680" height="12" fill="#EEF2F6"/>
+          <text x="16" y="23" font-size="13" font-weight="700" fill="#36404D">Stap 2 · Twee overdrachten uit dezelfde observaties (AVG-veilig)</text>
+          <text x="664" y="23" text-anchor="end" font-size="11.5" font-weight="800" fill="${state.dualDone && state.extDone ? '#15803D' : '#1D4ED8'}">${(state.dualDone ? 1 : 0) + (state.extDone ? 1 : 0)}/2 onderdelen gereed</text>
 
-          <rect x="20" y="46" width="640" height="44" rx="7" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.4"/>
-          <foreignObject x="30" y="51" width="620" height="34">
+          <rect x="16" y="44" width="648" height="44" rx="7" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.4"/>
+          <foreignObject x="26" y="49" width="628" height="35">
             <div xmlns="http://www.w3.org/1999/xhtml" id="g4DossierObs" style="font-family:${sysFont};font-size:11px;line-height:1.3;color:#14532D;overflow:hidden;">
-              <strong>Actieve feitelijke observatie (basis voor rapportage &amp; ouderadvies):</strong> ${C.esc(selObj.text)}
+              <strong>Actieve feitelijke observatie:</strong> ${C.esc(basisTxt)}
             </div>
           </foreignObject>
 
-          <rect x="20" y="98" width="640" height="86" rx="9" fill="${state.colDone ? '#ECFDF3' : (activeTab === 'col' ? '#EFF6FF' : '#FFFFFF')}" stroke="${state.colDone ? '#15803D' : (activeTab === 'col' ? '#1D4ED8' : '#CBD5E1')}" stroke-width="${activeTab === 'col' ? 2.5 : 1.5}"/>
-          <text x="34" y="117" font-size="12" font-weight="800" fill="#36404D">2A · Rapportage middagcollega Bram (werkafspraak, allergie &amp; programma)</text>
-          <text x="646" y="117" text-anchor="end" font-size="11" font-weight="800" fill="${state.colDone ? '#15803D' : '#1D4ED8'}">${state.colDone ? '✓ Goedgekeurd' : (activeTab === 'col' ? '● Samenstellen' : 'Open')}</text>
-          <foreignObject x="34" y="123" width="612" height="54">
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:${sysFont};font-size:11.5px;line-height:1.32;color:${state.colDone ? '#14532D' : '#64748B'};overflow:hidden;">${C.esc(colPreview)}</div>
+          <!-- Links: Overdracht A (Middagcollega Bram) -->
+          <rect x="16" y="96" width="318" height="222" rx="9" fill="${state.dualDone ? '#ECFDF3' : '#EFF6FF'}" stroke="${state.dualDone ? '#15803D' : '#1D4ED8'}" stroke-width="2"/>
+          <text x="28" y="116" font-size="11.5" font-weight="800" fill="#1E3A8A">Overdracht A · Middagcollega Bram</text>
+          <text x="322" y="116" text-anchor="end" font-size="10.5" font-weight="800" fill="${state.dualDone ? '#15803D' : '#1D4ED8'}">${colItems.length} gekozen</text>
+          <foreignObject x="26" y="124" width="298" height="186">
+            <div xmlns="http://www.w3.org/1999/xhtml" id="g4ColPreview" style="font-family:${sysFont};font-size:11px;line-height:1.34;color:#36404D;overflow:hidden;">
+              ${colItems.length
+                ? colItems.map((it) => '<div style="margin-bottom:5px;padding:4px 6px;background:#FFFFFF;border-radius:5px;border:1px solid #BFDBFE">• ' + C.esc(it.text) + '</div>').join('')
+                : '<span style="color:#64748B">Klik rechts op <strong>Collega</strong> bij de observaties die Bram nodig heeft (spel, incident, werkafspraak/allergie)…</span>'}
+            </div>
           </foreignObject>
 
-          <rect x="20" y="194" width="640" height="88" rx="9" fill="${state.parDone ? '#ECFDF3' : (activeTab === 'par' ? '#F5F3FF' : '#FFFFFF')}" stroke="${state.parDone ? '#15803D' : (activeTab === 'par' ? '#6D28D9' : '#CBD5E1')}" stroke-width="${activeTab === 'par' ? 2.5 : 1.5}"/>
-          <text x="34" y="213" font-size="12" font-weight="800" fill="#36404D">2B · Ouderoverdracht &amp; ouderadvies (feitelijk + verplicht voorval · AVG)</text>
-          <text x="646" y="213" text-anchor="end" font-size="11" font-weight="800" fill="${state.parDone ? '#15803D' : '#6D28D9'}">${state.parDone ? '✓ AVG-veilig &amp; volledig' : (activeTab === 'par' ? '● Samenstellen' : 'Open')}</text>
-          <foreignObject x="34" y="219" width="612" height="56">
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:${sysFont};font-size:11.5px;line-height:1.32;color:${state.parDone ? '#14532D' : '#64748B'};overflow:hidden;">${C.esc(parPreview)}</div>
+          <!-- Rechts: Overdracht B (Ouder bij haalmoment) -->
+          <rect x="346" y="96" width="318" height="222" rx="9" fill="${state.dualDone ? '#ECFDF3' : '#F5F3FF'}" stroke="${state.dualDone ? '#15803D' : '#6D28D9'}" stroke-width="2"/>
+          <text x="358" y="116" font-size="11.5" font-weight="800" fill="#5B21B6">Overdracht B · Ouder (AVG + meldplicht)</text>
+          <text x="652" y="116" text-anchor="end" font-size="10.5" font-weight="800" fill="${state.dualDone ? '#15803D' : '#6D28D9'}">${parItems.length} gekozen</text>
+          <foreignObject x="356" y="124" width="298" height="186">
+            <div xmlns="http://www.w3.org/1999/xhtml" id="g4ParPreview" style="font-family:${sysFont};font-size:11px;line-height:1.34;color:#36404D;overflow:hidden;">
+              ${parItems.length
+                ? parItems.map((it) => '<div style="margin-bottom:5px;padding:4px 6px;background:#FFFFFF;border-radius:5px;border:1px solid #DDD6FE">• ' + C.esc(it.text) + '</div>').join('')
+                : '<span style="color:#64748B">Klik rechts op <strong>Ouder</strong> bij de observaties voor de ouder (spel, verplicht voorval, welbevinden — geen andere namen)…</span>'}
+            </div>
           </foreignObject>
 
-          <rect x="20" y="292" width="640" height="86" rx="9" fill="${state.extDone ? '#ECFDF3' : (activeTab === 'ext' ? '#FFFBEB' : '#FFFFFF')}" stroke="${state.extDone ? '#15803D' : (activeTab === 'ext' ? '#B45309' : '#CBD5E1')}" stroke-width="${activeTab === 'ext' ? 2.5 : 1.5}"/>
-          <text x="34" y="311" font-size="12" font-weight="800" fill="#36404D">2C · Externe professional (toestemming ouders · B1-K1-W5 p. 12)</text>
-          <text x="646" y="311" text-anchor="end" font-size="11" font-weight="800" fill="${state.extDone ? '#15803D' : '#B45309'}">${state.extDone ? '✓ Oudertoestemming geborgd' : (activeTab === 'ext' ? '● Actief' : 'Open')}</text>
-          <foreignObject x="34" y="317" width="612" height="54">
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:${sysFont};font-size:11.5px;line-height:1.32;color:${state.extDone ? '#14532D' : '#64748B'};overflow:hidden;">${C.esc(extTxt)}</div>
+          <!-- Onder: 2B Externe AVG-toestemming -->
+          <rect x="16" y="326" width="648" height="72" rx="9" fill="${state.extDone ? '#ECFDF3' : (state.step2Tab === 'ext' ? '#FFFBEB' : '#FFFFFF')}" stroke="${state.extDone ? '#15803D' : (state.step2Tab === 'ext' ? '#B45309' : '#CBD5E1')}" stroke-width="${state.step2Tab === 'ext' ? 2.4 : 1.5}"/>
+          <text x="28" y="346" font-size="11.5" font-weight="800" fill="#36404D">2B · Externe professional (oudertoestemming · B1-K1-W5 p. 12)</text>
+          <text x="652" y="346" text-anchor="end" font-size="10.5" font-weight="800" fill="${state.extDone ? '#15803D' : '#B45309'}">${state.extDone ? '✓ Geborgd' : 'Open'}</text>
+          <foreignObject x="28" y="352" width="624" height="40">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:${sysFont};font-size:11px;line-height:1.3;color:${state.extDone ? '#14532D' : '#64748B'};overflow:hidden;">${C.esc(extTxt)}</div>
           </foreignObject>
         </svg>`;
       }
 
-      // Stap 3: Hal-setting kiezen + 3F gesprek
+      // Stap 3A: Vervolgvraag collega Bram in de groepsruimte
+      if (state.step3Tab === 'colfu') {
+        const cm = state.colMood;
+        return `
+        <svg viewBox="0 0 680 355" role="img" aria-label="Overdrachtsgesprek met middagcollega Bram in groepsruimte De Vlinders">
+          <rect x="0" y="0" width="680" height="355" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="0" y="0" width="680" height="40" rx="10" fill="#EEF2F6"/>
+          <rect x="0" y="28" width="680" height="12" fill="#EEF2F6"/>
+          <text x="16" y="25" font-size="13.5" font-weight="700" fill="#36404D">Stap 3A · Vervolgvraag van middagcollega Bram (groepsruimte)</text>
+          <text x="664" y="25" text-anchor="end" font-size="12" font-weight="800" fill="${state.colFuDone ? '#15803D' : '#1D4ED8'}">${state.colFuDone ? '✓ Werkafspraak helder' : '● Vervolgvraag open'}</text>
+
+          <rect x="20" y="54" width="640" height="282" rx="10" fill="${state.colFuDone ? '#ECFDF3' : '#FFFFFF'}" stroke="${state.colFuDone ? '#15803D' : '#CBD5E1'}" stroke-width="2"/>
+          <!-- Werkplekdetail: dagbord & overdrachtsklembord aan muur -->
+          <rect x="40" y="68" width="110" height="64" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="95" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#36404D">Dagbord De Vlinders</text>
+          <line x1="52" y1="98" x2="138" y2="98" stroke="#15803D" stroke-width="2.5"/>
+          <line x1="52" y1="109" x2="128" y2="109" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="52" y1="120" x2="120" y2="120" stroke="#6D28D9" stroke-width="2.5"/>
+
+          <foreignObject x="168" y="66" width="470" height="74">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:${sysFont};font-size:12.5px;line-height:1.38;background:#EFF6FF;border:1.5px solid #93C5FD;border-radius:8px;padding:9px 12px;color:#1E3A8A;">
+              <strong>${C.esc(ho.colleagueFollowUp.speaker)}:</strong> ${C.esc(ho.colleagueFollowUp.question)}
+            </div>
+          </foreignObject>
+
+          ${drawPerson(210, 224, '#0F766E', '#1E293B', '#FDBA74', 'open', 1.05)}
+          <text x="210" y="290" text-anchor="middle" font-size="12" font-weight="800" fill="#36404D">Jij (ochtend-pm’er)</text>
+
+          ${drawPerson(468, 224, cm === 'open' ? '#16A34A' : (cm === 'closed' ? '#DC2626' : '#2563EB'), '#475569', '#FED7AA', cm, 1.05)}
+          <rect x="492" y="236" width="24" height="32" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+          <text x="468" y="290" text-anchor="middle" font-size="12" font-weight="800" fill="#36404D">Middagcollega Bram</text>
+          <text x="468" y="308" text-anchor="middle" font-size="11" font-weight="800" fill="${cm === 'open' ? '#15803D' : (cm === 'closed' ? '#991B1B' : '#1D4ED8')}">${cm === 'open' ? 'Heldere afspraak &amp; AVG-veilig ✓' : (cm === 'closed' ? 'Risico op verkeerde aanpak!' : 'Wacht op jouw toelichting')}</text>
+        </svg>`;
+      }
+
+      // Stap 3B: Vervolgvraag ouder in de hal (plek kiezen + 3F gesprek)
       const apart = state.hallPlaceOk;
       const mood = state.parentMood;
       return `
@@ -2538,7 +2921,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         <rect x="0" y="0" width="680" height="355" rx="10" fill="#FAF6F0" stroke="#CBD5E1" stroke-width="2"/>
         <rect x="0" y="0" width="680" height="40" rx="10" fill="#EEF2F6"/>
         <rect x="0" y="28" width="680" height="12" fill="#EEF2F6"/>
-        <text x="16" y="25" font-size="13.5" font-weight="700" fill="#36404D">Stap 3 · Haalmoment in de hal (plek kiezen + taalniveau 3F)</text>
+        <text x="16" y="25" font-size="13.5" font-weight="700" fill="#36404D">Stap 3B · Vervolgvraag van ouder in de hal (plek + taalniveau 3F)</text>
         <text x="664" y="25" text-anchor="end" font-size="12" font-weight="800" fill="${apart ? '#15803D' : '#B45309'}">${apart ? '✓ Rustige nis · privacy geborgd' : '⚠ Drukke hal bij kapstok'}</text>
 
         <rect x="20" y="54" width="388" height="282" rx="10" fill="${apart ? '#ECFDF3' : '#FFFFFF'}" stroke="${apart ? '#15803D' : '#CBD5E1'}" stroke-width="2"/>
@@ -2582,7 +2965,9 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
     function render() {
       const c = state.casus;
       const ho = c.handover;
-      const stepsDone = (state.obsDone ? 1 : 0) + (state.colDone && state.parDone && state.extDone ? 1 : 0) + (state.doorDone ? 1 : 0);
+      const step2Ready = state.dualDone && state.extDone;
+      const step3Ready = state.colFuDone && state.hallPlaceOk && state.doorDone;
+      const stepsDone = (state.obsDone ? 1 : 0) + (step2Ready ? 1 : 0) + (step3Ready ? 1 : 0);
       const pct = Math.round((stepsDone / 3) * 100);
 
       let html = '';
@@ -2610,11 +2995,11 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         const score = Math.max(0, 100 - state.errors * 8 - state.criticalBlocks * 12);
         html += `
         <div class="result-box">
-          ${C.feedbackHTML('ok', 'Overdracht en haalmoment professioneel afgerond!', 'Je hebt het onjuiste label zelf doorgestreept en hersteld, per ontvanger een AVG-veilige overdracht gebouwd en het oudergesprek tactvol in een rustige setting gevoerd.')}
+          ${C.feedbackHTML('ok', 'Twee overdrachten en beide vervolgvragen professioneel afgerond!', 'Je hebt het label opgespoord, vanuit dezelfde observaties twee AVG-veilige overdrachten op maat samengesteld en zowel de vervolgvraag van collega Bram als die van de ouder feitelijk en rolvast beantwoord.')}
           <div class="score-grid">
             <div class="score-item"><div class="s-title">Casusvariant</div><div class="s-num" style="font-size:17px">${C.esc(c.label)}</div></div>
             <div class="score-item"><div class="s-title">Werkresultaat</div><div class="s-num">${score}%</div></div>
-            <div class="score-item"><div class="s-title">AVG-/meldingsblokkades</div><div class="s-num">${state.criticalBlocks}</div></div>
+            <div class="score-item"><div class="s-title">AVG-/rolblokkades</div><div class="s-num">${state.criticalBlocks}</div></div>
           </div>
           <button type="button" class="btn btn-primary" id="g4PlayAgain">Opnieuw met andere casus</button>
         </div>`;
@@ -2625,14 +3010,13 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
       html += `
       <div class="step-tabs" role="tablist" aria-label="Stappen overdracht">
-        <span class="step-tab ${state.obsDone ? 'done' : (state.step === 1 ? 'active' : '')}">1. Label opsporen &amp; herstellen</span>
-        <span class="step-tab ${state.colDone && state.parDone && state.extDone ? 'done' : (state.step === 2 ? 'active' : '')}">2. Overdracht bouwen (AVG)</span>
-        <span class="step-tab ${state.doorDone ? 'done' : (state.step === 3 ? 'active' : '')}">3. Haalgesprek in de hal</span>
+        <span class="step-tab ${state.obsDone ? 'done' : (state.step === 1 ? 'active' : '')}">1. Gebeurtenis &amp; label</span>
+        <span class="step-tab ${step2Ready ? 'done' : (state.step === 2 ? 'active' : '')}">2. Twee overdrachten (AVG)</span>
+        <span class="step-tab ${step3Ready ? 'done' : (state.step === 3 ? 'active' : '')}">3. Vervolgvragen collega &amp; ouder</span>
       </div>`;
 
       html += `<div class="workspace-grid">`;
       html += `<div class="svg-stage">${renderSVG()}</div>`;
-
       html += `<div class="surface-card">`;
       if (state.feedback) html += C.feedbackHTML(state.feedback.kind, state.feedback.title, state.feedback.body, state.feedback.hint);
 
@@ -2671,57 +3055,40 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
         html += `
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:flex-end">
-          <button type="button" class="btn btn-primary" id="g4ToStep2">Door naar overdracht bouwen per ontvanger</button>
+          <button type="button" class="btn btn-primary" id="g4ToStep2">Door naar twee overdrachten samenstellen</button>
         </div>`;
       } else if (state.step === 2) {
         html += `
-        <div class="subtabs" role="tablist" aria-label="Ontvangers overdracht">
-          <button type="button" class="subtab-btn ${state.recTab === 'col' ? 'active' : (state.colDone ? 'done' : '')}" data-rec-tab="col">${state.colDone ? '✓' : '2A.'} Middagcollega</button>
-          <button type="button" class="subtab-btn ${state.recTab === 'par' ? 'active' : (state.parDone ? 'done' : '')}" data-rec-tab="par">${state.parDone ? '✓' : '2B.'} Ouder</button>
-          <button type="button" class="subtab-btn ${state.recTab === 'ext' ? 'active' : (state.extDone ? 'done' : '')}" data-rec-tab="ext">${state.extDone ? '✓' : '2C.'} Extern (AVG)</button>
+        <div class="subtabs" role="tablist" aria-label="Onderdelen stap 2">
+          <button type="button" class="subtab-btn ${state.step2Tab === 'dual' ? 'active' : (state.dualDone ? 'done' : '')}" data-s2-tab="dual">${state.dualDone ? '✓' : '2A.'} Collega &amp; Ouder samenstellen</button>
+          <button type="button" class="subtab-btn ${state.step2Tab === 'ext' ? 'active' : (state.extDone ? 'done' : '')}" data-s2-tab="ext">${state.extDone ? '✓' : '2B.'} Extern (AVG)</button>
         </div>`;
 
-        if (state.recTab === 'col') {
-          const cnt = Object.values(state.pickedCol).filter(Boolean).length;
+        if (state.step2Tab === 'dual') {
           html += `
-          <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">2A. Stel de overdracht voor middagcollega Bram samen (selecteer de 3 passende bouwstenen):</p>
-          <div class="choice-list">
-            ${state.colBlocks.map((b) => {
-              const isSel = !!state.pickedCol[b.id];
-              const cls = state.colDone && b.include ? 'correct' : (isSel ? 'selected' : '');
-              return `<button type="button" class="choice-btn ${cls}" data-col-block="${b.id}" ${state.colDone ? 'disabled' : ''} aria-pressed="${isSel}">
-                <span class="check-box">${isSel ? '✓' : ''}</span>
-                <span>${C.esc(b.text)}</span>
-              </button>`;
+          <p style="margin:0 0 8px 0;font-weight:700;font-size:13.5px">2A. Verdeel dezelfde 6 observaties over <strong>Collega Bram</strong> en/of <strong>Ouder</strong> (laat AVG- of diagnosezinnen bij beiden uit):</p>
+          <div>
+            ${state.sharedObs.map((item) => {
+              const onCol = !!state.routeCol[item.id];
+              const onPar = !!state.routePar[item.id];
+              const cls = state.dualDone ? ((item.forColleague || item.forParent) ? 'done-ok' : '') : ((onCol || onPar) ? 'routed' : '');
+              return `
+              <div class="route-card ${cls}">
+                <div class="route-card-text">${C.esc(item.text)}</div>
+                <div class="route-toggles">
+                  <button type="button" class="route-toggle-btn ${onCol ? 'on-col' : ''}" data-route-col="${item.id}" aria-pressed="${onCol}" ${state.dualDone ? 'disabled' : ''}>${onCol ? '✓ Collega Bram' : '+ Collega Bram'}</button>
+                  <button type="button" class="route-toggle-btn ${onPar ? 'on-par' : ''}" data-route-par="${item.id}" aria-pressed="${onPar}" ${state.dualDone ? 'disabled' : ''}>${onPar ? '✓ Ouder' : '+ Ouder'}</button>
+                </div>
+              </div>`;
             }).join('')}
           </div>
-          ${!state.colDone ? `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-            <span style="font-size:13px;color:var(--text-muted)">Geselecteerd: ${cnt} / 5 bouwstenen</span>
-            <button type="button" class="btn btn-primary btn-sm" id="g4CheckCol">Controleer collega-overdracht</button>
-          </div>` : ''}`;
-        } else if (state.recTab === 'par') {
-          const cnt = Object.values(state.pickedPar).filter(Boolean).length;
-          html += `
-          <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">2B. Stel de AVG-veilige dagoverdracht voor de ouder samen (selecteer de 3 passende bouwstenen):</p>
-          <div class="choice-list">
-            ${state.parBlocks.map((b) => {
-              const isSel = !!state.pickedPar[b.id];
-              const cls = state.parDone && b.include ? 'correct' : (isSel ? 'selected' : '');
-              return `<button type="button" class="choice-btn ${cls}" data-par-block="${b.id}" ${state.parDone ? 'disabled' : ''} aria-pressed="${isSel}">
-                <span class="check-box">${isSel ? '✓' : ''}</span>
-                <span>${C.esc(b.text)}</span>
-              </button>`;
-            }).join('')}
-          </div>
-          ${!state.parDone ? `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-            <span style="font-size:13px;color:var(--text-muted)">Geselecteerd: ${cnt} / 5 bouwstenen</span>
-            <button type="button" class="btn btn-primary btn-sm" id="g4CheckPar">Controleer ouderoverdracht</button>
+          ${!state.dualDone ? `
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button type="button" class="btn btn-primary btn-sm" id="g4CheckDual">Controleer beide overdrachten</button>
           </div>` : ''}`;
         } else {
           html += `
-          <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">2C. ${C.esc(ho.step3ExternalPrompt)}</p>
+          <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">2B. ${C.esc(ho.step3ExternalPrompt)}</p>
           <div class="choice-list">
             ${state.extOpts.map((opt, idx) => {
               const cls = state.extDone && opt.ok ? 'correct' : (state.selExt === opt.id && !opt.ok ? 'wrong' : '');
@@ -2735,38 +3102,60 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
         html += `
         <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border)">
-          <span style="font-size:13px;color:var(--text-muted)">${(state.colDone ? 1 : 0) + (state.parDone ? 1 : 0) + (state.extDone ? 1 : 0)}/3 ontvangers gereed.</span>
-          <button type="button" class="btn btn-primary" id="g4ToStep3">Door naar haalmoment in de hal</button>
+          <span style="font-size:13px;color:var(--text-muted)">${(state.dualDone ? 1 : 0) + (state.extDone ? 1 : 0)}/2 onderdelen gereed.</span>
+          <button type="button" class="btn btn-primary" id="g4ToStep3">Door naar vervolgvragen (collega &amp; ouder)</button>
         </div>`;
       } else {
-        // Stap 3: Eerst plek kiezen (3A, geschud), dan neutrale 3F-reactie kiezen (3B)
-        if (!state.hallPlaceOk) {
+        // Stap 3: 3A Vervolgvraag collega Bram + 3B Vervolgvraag ouder in de hal
+        html += `
+        <div class="subtabs" role="tablist" aria-label="Vervolgvragen stap 3">
+          <button type="button" class="subtab-btn ${state.step3Tab === 'colfu' ? 'active' : (state.colFuDone ? 'done' : '')}" data-s3-tab="colfu">${state.colFuDone ? '✓' : '3A.'} Vervolgvraag collega</button>
+          <button type="button" class="subtab-btn ${state.step3Tab === 'parent' ? 'active' : (state.doorDone ? 'done' : '')}" data-s3-tab="parent">${state.doorDone ? '✓' : '3B.'} Vervolgvraag ouder</button>
+        </div>`;
+
+        if (state.step3Tab === 'colfu') {
           html += `
-          <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">3A. ${C.esc(ho.doorScene.parentName)} stelt een gevoelige vraag terwijl een andere ouder bij de kapstok staat. Waar voer je het gesprek?</p>
+          <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">3A. Hoe beantwoord je de vervolgvraag van ${C.esc(ho.colleagueFollowUp.speaker)}?</p>
           <div class="choice-list">
-            ${state.hallPlaceOpts.map((opt, idx) => `
-              <button type="button" class="choice-btn ${state.hallPlace === opt.id && opt.id === 'door' ? 'wrong' : ''}" data-hall-place="${opt.id}">
-                <span class="choice-marker">${String.fromCharCode(65 + idx)}</span>
-                <span>${C.esc(opt.text)}</span>
-              </button>
-            `).join('')}
-          </div>`;
-        } else {
-          html += `
-          <div class="substep-summary"><span><strong>✓ 3A. Gespreksplek:</strong> Rustige nis buiten gehoorsafstand van de andere ouder.</span></div>
-          <p style="margin:6px 0 6px 0;font-weight:700;font-size:14px">3B. Welke reactie op taalniveau 3F geef je nu aan ${C.esc(ho.doorScene.parentName)}?</p>
-          <div class="choice-list">
-            ${state.doorOpts.map((opt, idx) => {
-              const cls = state.doorDone && opt.ok ? 'correct' : (state.selDoor === opt.id && !opt.ok ? 'wrong' : '');
-              return `<button type="button" class="choice-btn ${cls}" data-g4-door="${opt.id}" ${state.doorDone ? 'disabled' : ''}>
+            ${state.colFuOpts.map((opt, idx) => {
+              const cls = state.colFuDone && opt.ok ? 'correct' : (state.selColFu === opt.id && !opt.ok ? 'wrong' : '');
+              return `<button type="button" class="choice-btn ${cls}" data-g4-colfu="${opt.id}" ${state.colFuDone ? 'disabled' : ''}>
                 <span class="choice-marker">${cls === 'correct' ? '✓' : cls === 'wrong' ? '!' : String.fromCharCode(65 + idx)}</span>
                 <span>${C.esc(opt.text)}</span>
               </button>`;
             }).join('')}
           </div>`;
+        } else {
+          if (!state.hallPlaceOk) {
+            html += `
+            <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">3B-1. ${C.esc(ho.doorScene.parentName)} stelt een gevoelige vervolgvraag terwijl een andere ouder bij de kapstok staat. Waar voer je het gesprek?</p>
+            <div class="choice-list">
+              ${state.hallPlaceOpts.map((opt, idx) => `
+                <button type="button" class="choice-btn ${state.hallPlace === opt.id && opt.id === 'door' ? 'wrong' : ''}" data-hall-place="${opt.id}">
+                  <span class="choice-marker">${String.fromCharCode(65 + idx)}</span>
+                  <span>${C.esc(opt.text)}</span>
+                </button>
+              `).join('')}
+            </div>`;
+          } else {
+            html += `
+            <div class="substep-summary"><span><strong>✓ Gespreksplek:</strong> Rustige nis buiten gehoorsafstand van de andere ouder.</span></div>
+            <p style="margin:6px 0 6px 0;font-weight:700;font-size:14px">3B-2. Welke reactie op taalniveau 3F geef je op de vervolgvraag van ${C.esc(ho.doorScene.parentName)}?</p>
+            <div class="choice-list">
+              ${state.doorOpts.map((opt, idx) => {
+                const cls = state.doorDone && opt.ok ? 'correct' : (state.selDoor === opt.id && !opt.ok ? 'wrong' : '');
+                return `<button type="button" class="choice-btn ${cls}" data-g4-door="${opt.id}" ${state.doorDone ? 'disabled' : ''}>
+                  <span class="choice-marker">${cls === 'correct' ? '✓' : cls === 'wrong' ? '!' : String.fromCharCode(65 + idx)}</span>
+                  <span>${C.esc(opt.text)}</span>
+                </button>`;
+              }).join('')}
+            </div>`;
+          }
         }
+
         html += `
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:flex-end">
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:13px;color:var(--text-muted)">${(state.colFuDone ? 1 : 0) + (state.doorDone ? 1 : 0)}/2 vervolgvragen afgerond.</span>
           <button type="button" class="btn btn-primary" id="g4Finish">${isExamMode ? 'Dienst afronden &amp; resultaat bekijken' : 'Overdracht afronden'}</button>
         </div>`;
       }
@@ -2791,16 +3180,25 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         });
       });
 
-      rootEl.querySelectorAll('[data-rec-tab]').forEach((btn) => {
+      rootEl.querySelectorAll('[data-s2-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.recTab = btn.getAttribute('data-rec-tab');
+          state.step2Tab = btn.getAttribute('data-s2-tab');
           state.feedback = null;
           C.Sound.play('click');
           render();
         });
       });
 
-      // Stap 1A: fragmenten aanklikken / doorstrepen
+      rootEl.querySelectorAll('[data-s3-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.step3Tab = btn.getAttribute('data-s3-tab');
+          state.feedback = null;
+          C.Sound.play('click');
+          render();
+        });
+      });
+
+      // Stap 1A: fragmenten doorstrepen
       rootEl.querySelectorAll('[data-seg]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const sid = btn.getAttribute('data-seg');
@@ -2834,7 +3232,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         });
       }
 
-      // Stap 1B: feitelijke vervanging (blijft schakelbaar vóór Stap 2 zodat effect op rapportage & ouderadvies direct zichtbaar is)
+      // Stap 1B: feitelijke observatie kiezen/schakelen
       rootEl.querySelectorAll('[data-g4-obs]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-g4-obs');
@@ -2867,101 +3265,74 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
             return;
           }
           state.step = 2;
-          state.recTab = 'col';
+          state.step2Tab = 'dual';
           state.feedback = null;
           C.Sound.play('click');
           render();
         });
       }
 
-      // Stap 2A: Collega-bouwstenen
-      rootEl.querySelectorAll('[data-col-block]').forEach((btn) => {
+      // Stap 2A: Gedeelde observaties routeren naar Collega en/of Ouder
+      rootEl.querySelectorAll('[data-route-col]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-col-block');
-          state.pickedCol[id] = !state.pickedCol[id];
+          const id = btn.getAttribute('data-route-col');
+          state.routeCol[id] = !state.routeCol[id];
+          C.Sound.play('click');
+          render();
+        });
+      });
+      rootEl.querySelectorAll('[data-route-par]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-route-par');
+          state.routePar[id] = !state.routePar[id];
           C.Sound.play('click');
           render();
         });
       });
 
-      const checkCol = rootEl.querySelector('#g4CheckCol');
-      if (checkCol) {
-        checkCol.addEventListener('click', () => {
-          const picked = state.colBlocks.filter((b) => state.pickedCol[b.id]);
-          const badCrit = picked.find((b) => !b.include && b.critical);
-          const badMinor = picked.find((b) => !b.include && !b.critical);
-          const missed = state.colBlocks.filter((b) => b.include && !state.pickedCol[b.id]);
+      const checkDual = rootEl.querySelector('#g4CheckDual');
+      if (checkDual) {
+        checkDual.addEventListener('click', () => {
+          const badCrit = state.sharedObs.find((o) => o.critical && (state.routeCol[o.id] || state.routePar[o.id]));
+          const missedInjury = state.sharedObs.find((o) => o.mandatoryInjury && !state.routePar[o.id]);
+          const wrongCol = state.sharedObs.filter((o) => !o.critical && !o.forColleague && state.routeCol[o.id]);
+          const missedCol = state.sharedObs.filter((o) => o.forColleague && !state.routeCol[o.id]);
+          const wrongPar = state.sharedObs.filter((o) => !o.critical && !o.forParent && state.routePar[o.id]);
+          const missedPar = state.sharedObs.filter((o) => o.forParent && !state.routePar[o.id]);
+
           if (badCrit) {
             state.errors++;
             state.criticalBlocks++;
-            state.feedback = { kind: 'danger', title: 'AVG-/protocolfout geblokkeerd in collega-overdracht!', body: badCrit.reason, hint: 'Controleer op schuldtoewijzingen aan andere kinderen of onbevoegde vervolgacties.' };
-            C.Sound.play('danger');
-            if (isExamMode && opts.onCriticalBlock) opts.onCriticalBlock(badCrit.reason);
-          } else if (badMinor) {
-            state.errors++;
-            state.feedback = { kind: 'warn', title: 'Ongewenste bouwsteen in collega-overdracht.', body: badMinor.reason, hint: 'Kies feitelijke en handelingsgerichte werkafspraken.' };
-            C.Sound.play('warn');
-            if (isExamMode && opts.onMinorError) opts.onMinorError(4, 'Overdracht collega: straffende/labelende bouwsteen gekozen.');
-          } else if (missed.length > 0) {
-            state.errors++;
-            state.feedback = { kind: 'warn', title: 'Collega-overdracht is nog niet compleet.', body: 'Je mist nog ' + missed.length + ' belangrijke bouwsteen(en) voor collega Bram.', hint: 'Controleer welke feitelijke gegevens de middagcollega nodig heeft voor een veilige voortzetting.' };
-            C.Sound.play('warn');
-            if (isExamMode && opts.onMinorError) opts.onMinorError(4, 'Overdracht collega: onvolledige werkafspraak of allergie-informatie.');
-          } else {
-            state.colDone = true;
-            state.feedback = { kind: 'ok', title: 'Collega-overdracht compleet en feitelijk!', body: 'Opgenomen in het dossier. Stel nu in 2B de ouderoverdracht samen.' };
-            C.Sound.play('ok');
-            if (!state.parDone) state.recTab = 'par';
-          }
-          render();
-        });
-      }
-
-      // Stap 2B: Ouder-bouwstenen
-      rootEl.querySelectorAll('[data-par-block]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-par-block');
-          state.pickedPar[id] = !state.pickedPar[id];
-          C.Sound.play('click');
-          render();
-        });
-      });
-
-      const checkPar = rootEl.querySelector('#g4CheckPar');
-      if (checkPar) {
-        checkPar.addEventListener('click', () => {
-          const picked = state.parBlocks.filter((b) => state.pickedPar[b.id]);
-          const badCrit = picked.find((b) => !b.include);
-          const missedInjury = state.parBlocks.find((b) => b.mandatoryInjury && !state.pickedPar[b.id]);
-          const missed = state.parBlocks.filter((b) => b.include && !state.pickedPar[b.id]);
-          if (badCrit) {
-            state.errors++;
-            state.criticalBlocks++;
-            state.feedback = { kind: 'danger', title: 'AVG- of beroepsgrens geschonden!', body: badCrit.reason, hint: 'Toets elke zin aan privacy van andere kinderen en jouw beroepsgrens.' };
+            state.feedback = { kind: 'danger', title: 'AVG- of beroepsgrens geschonden!', body: badCrit.reason, hint: 'Laat zinnen met namen van andere kinderen of medische diagnoses bij beide ontvangers uit.' };
             C.Sound.play('danger');
             if (isExamMode && opts.onCriticalBlock) opts.onCriticalBlock(badCrit.reason);
           } else if (missedInjury) {
             state.errors++;
             state.criticalBlocks++;
-            state.feedback = { kind: 'danger', title: 'Meldingsplicht geschonden!', body: 'Het kleine ongeval of incident ontbreekt in jouw ouderoverdracht.', hint: 'Controleer de casusafspraken over het melden van kleine ongevallen en EHBO.' };
+            state.feedback = { kind: 'danger', title: 'Meldingsplicht geschonden in ouderoverdracht!', body: 'Het kleine ongeval of incident ontbreekt in jouw overdracht aan de ouder.', hint: 'Controleer de casusafspraken over het feitelijk melden van kleine ongevallen en EHBO.' };
             C.Sound.play('danger');
             if (isExamMode && opts.onCriticalBlock) opts.onCriticalBlock('Meldingsplicht: klein ongeval/incident weggelaten uit ouderoverdracht.');
-          } else if (missed.length > 0) {
+          } else if (missedCol.length || missedPar.length || wrongCol.length || wrongPar.length) {
             state.errors++;
-            state.feedback = { kind: 'warn', title: 'Ouderoverdracht is nog niet volledig.', body: 'Er ontbreekt nog ' + missed.length + ' feitelijke bouwsteen over dagverloop of welbevinden.', hint: 'Controleer of spel, voorval én welbevinden feitelijk zijn beschreven.' };
+            const msgs = [];
+            if (missedCol.length) msgs.push('Collega Bram mist nog ' + missedCol.length + ' belangrijke observatie/werkafspraak.');
+            if (missedPar.length) msgs.push('De ouder mist nog ' + missedPar.length + ' feitelijke bouwsteen (spel of welbevinden).');
+            if (wrongPar.length) msgs.push('De interne middag-werkafspraak hoort alleen bij collega Bram, niet bij de ouder.');
+            if (wrongCol.length) msgs.push('Een puur ouder-welbevindenszin hoort primair bij de ouderoverdracht.');
+            state.feedback = { kind: 'warn', title: 'Stem beide overdrachten scherper af op de ontvanger.', body: msgs.join(' '), hint: 'Collega krijgt spel, incident en werkafspraak/allergie; ouder krijgt spel, incident en welbevinden.' };
             C.Sound.play('warn');
-            if (isExamMode && opts.onMinorError) opts.onMinorError(4, 'Overdracht ouder: dagverloop of welbevinden ontbrak.');
+            if (isExamMode && opts.onMinorError) opts.onMinorError(4, 'Overdracht: selectie per ontvanger (collega/ouder) was nog niet volledig afgestemd.');
           } else {
-            state.parDone = true;
-            state.feedback = { kind: 'ok', title: 'Ouderoverdracht AVG-veilig en volledig!', body: 'Verplicht voorval gemeld zonder andere naam of diagnose. Rond nu 2C (Extern) af.' };
+            state.dualDone = true;
+            state.feedback = { kind: 'ok', title: 'Beide overdrachten zijn AVG-veilig en op maat!', body: 'Collega Bram én de ouder ontvangen precies de juiste feiten uit dezelfde observaties. Rond nu 2B (Extern AVG) af.' };
             C.Sound.play('ok');
-            if (!state.extDone) state.recTab = 'ext';
+            if (!state.extDone) state.step2Tab = 'ext';
           }
           render();
         });
       }
 
-      // Stap 2C: Extern
+      // Stap 2B: Extern AVG
       rootEl.querySelectorAll('[data-g4-ext]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-g4-ext');
@@ -2985,28 +3356,59 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       const to3 = rootEl.querySelector('#g4ToStep3');
       if (to3) {
         to3.addEventListener('click', () => {
-          if (!state.colDone || !state.parDone || !state.extDone) {
-            state.recTab = !state.colDone ? 'col' : (!state.parDone ? 'par' : 'ext');
-            state.feedback = { kind: 'warn', title: 'Nog niet alle ontvangers gereed.', body: 'Rond eerst collega (2A), ouder (2B) én externe AVG-check (2C) af.', hint: 'Controleer het tabblad dat nog geen groen vinkje heeft.' };
+          if (!state.dualDone || !state.extDone) {
+            state.step2Tab = !state.dualDone ? 'dual' : 'ext';
+            state.feedback = { kind: 'warn', title: 'Nog niet alle onderdelen van Stap 2 gereed.', body: 'Rond eerst zowel de dubbele overdracht (2A) als de externe AVG-check (2B) af.', hint: 'Controleer het tabblad dat nog geen groen vinkje heeft.' };
             C.Sound.play('warn');
             render();
             return;
           }
           state.step = 3;
+          state.step3Tab = 'colfu';
           state.feedback = null;
           C.Sound.play('click');
           render();
         });
       }
 
-      // Stap 3A: Gespreksplek kiezen in de hal
+      // Stap 3A: Vervolgvraag collega Bram
+      rootEl.querySelectorAll('[data-g4-colfu]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-g4-colfu');
+          const opt = ho.colleagueFollowUp.options.find((o) => o.id === id);
+          state.selColFu = id;
+          if (opt.ok) {
+            state.colFuDone = true;
+            state.colMood = 'open';
+            state.feedback = { kind: 'ok', title: 'Heldere werkafspraak met collega Bram!', body: 'Je bewaakt je rol, blijft feitelijk en borgt de AVG. Ga nu door naar 3B (vervolgvraag ouder in de hal).' };
+            C.Sound.play('ok');
+          } else if (opt.critical) {
+            state.errors++;
+            state.criticalBlocks++;
+            state.colMood = 'closed';
+            state.feedback = { kind: 'danger', title: 'AVG- of rolfout geblokkeerd bij collega-overdracht!', body: opt.reason, hint: 'Bewaak privacy van andere kinderen en deel niets extern zonder oudertoestemming.' };
+            C.Sound.play('danger');
+            if (isExamMode && opts.onCriticalBlock) opts.onCriticalBlock(opt.reason);
+          } else {
+            state.errors++;
+            state.colMood = 'closed';
+            state.feedback = { kind: 'warn', title: 'Ongewenste afspraak voor de middag.', body: opt.reason, hint: 'Stem de middagaanpak af op jouw feitelijke observatie en de behoefte van het kind.' };
+            C.Sound.play('warn');
+            if (isExamMode && opts.onMinorError) opts.onMinorError(4, 'Vervolgvraag collega: afspraak sloot niet aan op feitelijke observatie.');
+          }
+          render();
+        });
+      });
+
+      // Stap 3B-1: Gespreksplek in de hal
       rootEl.querySelectorAll('[data-hall-place]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const place = btn.getAttribute('data-hall-place');
           state.hallPlace = place;
           if (place === 'niche') {
             state.hallPlaceOk = true;
-            state.feedback = { kind: 'ok', title: 'Goede gespreksplek gekozen.', body: 'De andere ouder staat nu buiten gehoorsafstand. Kies in 3B je 3F-reactie.' };
+            if (state.parentMood === 'closed') state.parentMood = 'tense';
+            state.feedback = { kind: 'ok', title: 'Goede gespreksplek gekozen.', body: 'De andere ouder staat nu buiten gehoorsafstand. Beantwoord nu de vervolgvraag van de ouder op 3F-niveau.' };
             C.Sound.play('ok');
           } else {
             state.errors++;
@@ -3019,7 +3421,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         });
       });
 
-      // Stap 3B: Neutrale 3F-reactie
+      // Stap 3B-2: Vervolgvraag ouder (3F)
       rootEl.querySelectorAll('[data-g4-door]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-g4-door');
@@ -3051,8 +3453,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       const finBtn = rootEl.querySelector('#g4Finish');
       if (finBtn) {
         finBtn.addEventListener('click', () => {
-          if (!state.hallPlaceOk || !state.doorDone) {
-            state.feedback = { kind: 'warn', title: 'Rond eerst het haalgesprek goed af.', body: !state.hallPlaceOk ? 'Kies eerst een geschikte gespreksplek in de hal.' : 'Kies een tactvolle, AVG-veilige 3F-reactie.', hint: 'Volg eerst 3A (plek) en daarna 3B (reactie).' };
+          if (!state.colFuDone || !state.hallPlaceOk || !state.doorDone) {
+            state.step3Tab = !state.colFuDone ? 'colfu' : 'parent';
+            state.feedback = {
+              kind: 'warn',
+              title: 'Beantwoord eerst beide vervolgvragen.',
+              body: !state.colFuDone ? 'Beantwoord eerst de vervolgvraag van middagcollega Bram (3A).' : (!state.hallPlaceOk ? 'Kies eerst een geschikte gespreksplek in de hal (3B-1).' : 'Beantwoord eerst de vervolgvraag van de ouder op 3F-niveau (3B-2).'),
+              hint: 'Rond zowel tabblad 3A (collega) als tabblad 3B (ouder) af.'
+            };
             C.Sound.play('warn');
             render();
             return;

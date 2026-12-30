@@ -1022,6 +1022,196 @@ span.step-tab { cursor: default; }
   font-size: 14px;
 }
 
+/* H87 · Tijdlijn (Oef 1), Ruimtekeuze (Oef 3), Dubbele overdracht (Oef 4) & Dienstketen (Oef 5) */
+.scene-player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.timeline-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.timeline-slot {
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--border-strong);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.timeline-slot:hover { border-color: var(--info-border); background: #FFFFFF; }
+.timeline-slot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.timeline-slot.active {
+  border-style: solid;
+  border-color: var(--info-border);
+  background: var(--info-bg);
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+}
+.timeline-slot.filled {
+  border-style: solid;
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+.timeline-slot.warn {
+  border-style: solid;
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+.timeline-slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+.timeline-slot-body {
+  font-size: 12px;
+  line-height: 1.32;
+  color: var(--text-muted);
+}
+.timeline-slot.filled .timeline-slot-body { color: var(--ok-text); font-weight: 600; }
+
+.zone-chip-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 8px 0 10px;
+}
+.zone-chip {
+  text-align: left;
+  padding: 8px 9px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 1.3;
+  transition: border-color 0.15s, background 0.15s;
+}
+.zone-chip:hover { border-color: var(--info-border); background: var(--bg-subtle); }
+.zone-chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.zone-chip.selected {
+  border-color: var(--info-border);
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-weight: 700;
+}
+.zone-chip small { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+
+.pool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.act-card {
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.act-card:hover { border-color: var(--info-border); background: var(--bg-subtle); }
+.act-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.act-card.assigned {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.12);
+}
+.act-title { font-size: 13px; font-weight: 700; color: var(--text-main); line-height: 1.3; margin-bottom: 3px; }
+.act-meta { font-size: 11.5px; color: var(--text-muted); line-height: 1.3; }
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  margin-bottom: 6px;
+}
+.route-card.routed { border-color: #93C5FD; background: #F8FBFF; }
+.route-card.done-ok { border-color: var(--ok-border); background: var(--ok-bg); }
+.route-card-text { font-size: 13.5px; line-height: 1.36; color: var(--text-main); }
+.route-toggles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.route-toggle-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-subtle);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.route-toggle-btn:hover:not(:disabled) { border-color: var(--info-border); background: #FFFFFF; }
+.route-toggle-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.route-toggle-btn.on-col { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+.route-toggle-btn.on-par { background: #6D28D9; border-color: #6D28D9; color: #FFFFFF; }
+
+.shift-chain-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #134E4A;
+}
+.shift-chain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFFFFF;
+  border: 1px solid #5EEAD4;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes floatZ {
+  0% { opacity: 0.25; transform: translate(0, 2px); }
+  50% { opacity: 1; transform: translate(2px, -3px); }
+  100% { opacity: 0.25; transform: translate(4px, -7px); }
+}
+@keyframes slideSheet {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+.anim-bob { animation: gentleBob 2.2s ease-in-out infinite; }
+.anim-zzz { animation: floatZ 2.4s ease-in-out infinite; }
+.anim-slide { animation: slideSheet 2.4s ease-in-out infinite; }
+.svg-paused .anim-bob, .svg-paused .anim-zzz, .svg-paused .anim-slide,
+.svg-paused .anim-rain, .svg-paused .anim-wave { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-bob, .anim-zzz, .anim-slide, .anim-rain, .anim-wave { animation: none !important; }
+}
+@media (max-width: 720px) {
+  .timeline-strip, .zone-chip-row { grid-template-columns: 1fr; }
+}
+
 /* Voettekst */
 .app-footer {
   max-width: 1200px;
@@ -1424,6 +1614,21 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           ]
         }
       ],
+      obsRevision: {
+        prompt: 'Herzie de interpretatie van de stagiair op basis van jouw tijdlijn (streep de 2 oordelen door en herformuleer):',
+        rawNote: '“09:40: Sami was dwars aan de knutseltafel omdat hij niet wilde luisteren.”',
+        segments: [
+          { id: 'r1', text: '09:40 aan de knutseltafel:', isLabel: false },
+          { id: 'r2', text: 'Sami was dwars', isLabel: true },
+          { id: 'r3', text: 'omdat hij niet wilde luisteren', isLabel: true },
+          { id: 'r4', text: 'toen de kleurplaten op tafel lagen.', isLabel: false }
+        ],
+        rewriteOptions: [
+          { id: 'rw_ok', text: '09:40: Sami schoof de kleurplaat weg en zei: “Ik wil dieren wassen!”', ok: true },
+          { id: 'rw_bad1', text: '09:40: Sami vertoonde opstandig gedrag aan tafel omdat kleuren hem blijkbaar te weinig uitdaagt.', ok: false, reason: 'Bevat het oordeel “opstandig” en een aanname over de oorzaak.' },
+          { id: 'rw_bad2', text: '09:40: Sami weigerde bewust mee te werken tijdens de groepsopdracht en zocht aandacht bij de begeleider.', ok: false, reason: 'Vult bedoelingen (“bewust”, “zocht aandacht”) in plaats van gedrag.' }
+        ]
+      },
 
       /* Oefening 2 — Groepsruimte (neutraal inspecteren met 3 gelijkwaardige keuzes per punt) */
       roomIntro: 'Inspecteer alle 5 punten op de plattegrond van De Vlinders. Beoordeel zelf wat direct onveilig is, wat pedagogisch/ruimtelijk aangepast moet worden en wat juist verantwoord mag blijven staan.',
@@ -1514,12 +1719,17 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         }
       ],
 
-      /* Oefening 3 — Activiteitenprogramma (100% neutrale activiteitskaarten — geen verklappende hints!) */
+      /* Oefening 3 — Activiteitenprogramma + beschikbare ruimte op één dagbord */
       programBrief: 'Regen schrapt het buitenuitje. Collega Sanne is 09:45–10:05 op intake (jij staat 20 min alleen). Noor (9 mnd) slaapt om 10:15. Sami (3 jr) vroeg om “dieren wassen” en heeft een pinda-/notenallergie.',
       programSlots: [
-        { id: 'slot1', time: '09:45–10:10', label: 'Blok 1 (09:45–10:10 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm' },
-        { id: 'slot2', time: '10:10–10:30', label: 'Blok 2 (10:10–10:30 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack' },
-        { id: 'slot3', time: '10:35–11:15', label: 'Blok 3 (10:35–11:15 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play' }
+        { id: 'slot1', time: '09:45–10:10', label: 'Blok 1 (09:45–10:10 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm', idealZone: 'zone_central' },
+        { id: 'slot2', time: '10:10–10:30', label: 'Blok 2 (10:10–10:30 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack', idealZone: 'zone_care' },
+        { id: 'slot3', time: '10:35–11:15', label: 'Blok 3 (10:35–11:15 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play', idealZone: 'zone_active' }
+      ],
+      roomZones: [
+        { id: 'zone_central', name: 'Centrale speel- & leeshoek', short: 'Centrale leeshoek', meta: 'Open zichtlijn · geschikt voor 1 pm’er · rustig', staff1Ok: true },
+        { id: 'zone_care', name: 'Slaapkamer + eettafel', short: 'Slaapkamer + tafel', meta: 'Twee ruimtes · 2 pm’ers nodig voor veilig toezicht', staff1Ok: false },
+        { id: 'zone_active', name: 'Natte ontdekzone (tegelvloer)', short: 'Natte ontdekzone', meta: 'Waterbak & kleine groep · 2 pm’ers nodig · antislip', staff1Ok: false }
       ],
       activityPool: [
         {
@@ -1527,6 +1737,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Rustige voorlees- & blokkenhoek',
           meta: '1 pm’er · laag geluidsniveau · centraal overzicht in de ruimte',
           slotFit: 'slot1',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['taal', 'sociaal-emotioneel'],
@@ -1538,6 +1749,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Dieren wassen in lage waterbak (kleine groep)',
           meta: '2 pm’ers · zintuiglijk spel met water en dieren · kleine groep',
           slotFit: 'slot3',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'actief',
           domains: ['zintuiglijk', 'taal', 'motorisch'],
@@ -1550,6 +1762,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Bedritueel 0-jarige + gezamenlijk fruitmoment',
           meta: '2 pm’ers · 1 begeleidt slapen, 1 begeleidt aan tafel',
           slotFit: 'slot2',
+          fitZone: 'zone_care',
           staffNeeded: 2,
           energy: 'rustig',
           domains: ['verzorging', 'sociaal-emotioneel'],
@@ -1562,6 +1775,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Muziek- en renspel door de hele groepsruimte',
           meta: '2 pm’ers · hoog geluidsniveau · intensief bewegen',
           slotFit: 'none',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'zeer druk',
           domains: ['motorisch'],
@@ -1574,6 +1788,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Vaste kleurplaatopdracht voor de hele groep',
           meta: '1 pm’er · rustig aan tafel · vooraf gekozen opdracht',
           slotFit: 'none',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['fijne motoriek'],
@@ -1595,8 +1810,10 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         ]
       },
 
-      /* Oefening 4 — Overdracht (aanklikbare label-fragmenten + 5 losse bouwstenen per ontvanger + hal-setting + neutrale 3F) */
+      /* Oefening 4 — Overdracht (gebeurtenis + 2 overdrachten uit dezelfde observaties + vervolgvraag collega én ouder) */
       handover: {
+        eventBadge: 'Gebeurtenis 09:40 & 10:40 · Knutseltafel & hal',
+        eventSummary: 'Om 09:40 schoof Sami (3 jr) de kleurplaat weg en koos voor dieren wassen (20 min betrokken). Om 10:40 viel hij in de hal: klein schaafplekje linkerknie, schoongemaakt en pleister geplakt.',
         wrongLabelNote: '“09:40 aan de knutseltafel: Sami was vandaag agressief en dwars toen hij moest kleuren.”',
         labelSegments: [
           { id: 'ls1', text: '09:40 aan de knutseltafel:', isWrongLabel: false },
@@ -1633,6 +1850,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
             parentAdviceEffect: 'Ouderadvies bij haalmoment: ouder voelt zich aangesproken op de opvoeding thuis en slaat dicht bij de groepsdeur.'
           }
         ],
+        sharedObservations: [
+          { id: 'so1', text: '09:40–10:55: Sami koos voor dieren wassen in een kleine groep en speelde 20 min betrokken mee.', forColleague: true, forParent: true },
+          { id: 'so2', text: '10:40: Sami schaafde zijn linkerknie in de hal; wondje schoongemaakt en pleister geplakt.', forColleague: true, forParent: true, mandatoryInjury: true },
+          { id: 'so3', text: 'Werkafspraak middag: pinda-/notenallergie bewaken en keuze uit twee rustige hoeken bieden.', forColleague: true, forParent: false },
+          { id: 'so4', text: 'Welbevinden: na het verzorgen at Sami zijn fruit op en speelde hij ontspannen verder.', forColleague: false, forParent: true },
+          { id: 'so5', text: 'In de hal liep Timo tegen Sami aan bij de kapstok; spreek Timo daarop aan.', forColleague: false, forParent: false, critical: true, reason: 'AVG-schending en schuldtoewijzing: noem nooit de naam van een ander kind.' },
+          { id: 'so6', text: 'Omdat hij niet wilde kleuren denken wij aan beginnende concentratieproblemen.', forColleague: false, forParent: false, critical: true, reason: 'Beroepsgrens geschonden: stel geen medische of psychologische diagnoses.' }
+        ],
         colleagueBlocks: [
           { id: 'cb1', text: 'Sami koos voor dieren wassen in een kleine groep en speelde 20 min betrokken mee.', include: true },
           { id: 'cb2', text: 'Werkafspraak middag: bied Sami keuze uit twee rustige hoeken (kinderparticipatie).', include: true },
@@ -1653,6 +1878,15 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           { id: 'ext_bad1', text: 'De korte observatie van vandaag rustig voorlezen aan de telefoon voor de logopedist.', ok: false, critical: true, reason: 'AVG-schending! Zonder toestemming van ouders mag je geen kindgegevens met externen delen.' },
           { id: 'ext_bad2', text: 'De volledige dagkaart en observatienotities direct per beveiligde e-mail doorsturen zodat de logopedist zonder vertraging kan starten.', ok: false, critical: true, reason: 'AVG-schending! Oudertoestemming is altijd vereist vóór externe overdracht.' }
         ],
+        colleagueFollowUp: {
+          speaker: 'Middagcollega Bram',
+          question: '“Heldere overdracht! Moet ik Sami vanmiddag dan apart zetten als de knutseltafel start, en nog ergens extra op letten?”',
+          options: [
+            { id: 'cf_ok', text: '“Nee, niet apart zetten: laat hem kiezen uit twee rustige hoeken, houd de pinda-/notenallergie aan tijdens het eten en check de pleister op zijn linkerknie.”', ok: true },
+            { id: 'cf_bad1', text: '“Zet hem voor de zekerheid maar naast jou aan tafel, anders loopt het knutselen weer uit de hand.”', ok: false, reason: 'Werkt nog vanuit een label en ontneemt kinderparticipatie.' },
+            { id: 'cf_bad2', text: '“Houd vooral Timo bij hem uit de buurt in de hal zodat ze niet opnieuw botsen bij de kapstok.”', ok: false, critical: true, reason: 'Onfeitelijke schuldtoewijzing aan een ander kind zonder gerichte werkafspraak.' }
+          ]
+        },
         doorScene: {
           parentName: 'Moeder van Sami',
           parentOpening: '“Ik heb haast, maar ik zie een pleister op zijn knie — en hoor ik nou dat hij dwars was vandaag?”',
@@ -1760,6 +1994,21 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           ]
         }
       ],
+      obsRevision: {
+        prompt: 'Herzie de interpretatie van de stagiair op basis van jouw tijdlijn (streep de 2 oordelen door en herformuleer):',
+        rawNote: '“09:20: Mila is angstig en heeft een sociale achterstand op de groep.”',
+        segments: [
+          { id: 'r1', text: '09:20 op de wenochtend:', isLabel: false },
+          { id: 'r2', text: 'Mila is angstig', isLabel: true },
+          { id: 'r3', text: 'en heeft een sociale achterstand', isLabel: true },
+          { id: 'r4', text: 'terwijl ze op een krukje zit.', isLabel: false }
+        ],
+        rewriteOptions: [
+          { id: 'rw_ok', text: '09:20: Mila zat met haar knuffel op het krukje en keek stil naar de spelende kinderen.', ok: true },
+          { id: 'rw_bad1', text: '09:20: Mila durfde duidelijk nog niets te doen op de groep.', ok: false, reason: '“Durfde niet” vult een innerlijke reden in plaats van zichtbaar gedrag.' },
+          { id: 'rw_bad2', text: '09:20: Mila voelde zich overduidelijk onveilig op de verticale groep omdat andere kinderen veel te druk om haar heen speelden.', ok: false, reason: 'Interpreteert gevoel en oorzaak in plaats van waarneembaar gedrag.' }
+        ]
+      },
 
       roomIntro: 'Inspecteer alle 5 punten op de plattegrond van De Vlinders. Beoordeel zelf wat direct onveilig is, wat ruimtelijk aangepast moet worden voor wen-dreumes Mila en wat veilig mag blijven staan.',
       roomItems: [
@@ -1851,9 +2100,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
       programBrief: 'Wenochtend voor Mila (22 mnd). Collega Sanne heeft 09:20–09:40 wengesprek (jij staat 20 min alleen). Yusuf (8 mnd) slaapt om 09:50. Kaya (3 jr) vroeg om “samen liedje maken” en heeft een koemelkallergie.',
       programSlots: [
-        { id: 'slot1', time: '09:20–09:45', label: 'Blok 1 (09:20–09:45 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm' },
-        { id: 'slot2', time: '09:45–10:15', label: 'Blok 2 (09:45–10:15 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack' },
-        { id: 'slot3', time: '10:20–10:55', label: 'Blok 3 (10:20–10:55 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play' }
+        { id: 'slot1', time: '09:20–09:45', label: 'Blok 1 (09:20–09:45 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm', idealZone: 'zone_central' },
+        { id: 'slot2', time: '09:45–10:15', label: 'Blok 2 (09:45–10:15 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack', idealZone: 'zone_care' },
+        { id: 'slot3', time: '10:20–10:55', label: 'Blok 3 (10:20–10:55 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play', idealZone: 'zone_active' }
+      ],
+      roomZones: [
+        { id: 'zone_central', name: 'Beschutte wen- & boekjeshoek', short: 'Wen- & boekjeshoek', meta: 'Rustig zicht op hele groep · geschikt voor 1 pm’er', staff1Ok: true },
+        { id: 'zone_care', name: 'Slaapkamer + fruit-tafel', short: 'Slaapkamer + tafel', meta: 'Twee ruimtes · 2 pm’ers nodig voor veilig toezicht', staff1Ok: false },
+        { id: 'zone_active', name: 'Muziek- & speelhoek (kleine groep)', short: 'Muziek- & speelhoek', meta: 'Akoestische hoek + kijkplek · 2 pm’ers nodig', staff1Ok: false }
       ],
       activityPool: [
         {
@@ -1861,6 +2115,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Rustige boekjes- en wenhoek met overzicht op de groep',
           meta: '1 pm’er · laag tempo · nabijheid en overzicht in één ruimte',
           slotFit: 'slot1',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['sociaal-emotioneel', 'taal'],
@@ -1872,6 +2127,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Kort liedjes- en ritmespel met zachte instrumenten',
           meta: '2 pm’ers · muziek & taal · vrijblijvend meedoen of kijken',
           slotFit: 'slot3',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'actief',
           domains: ['muzisch', 'taal', 'sociaal-emotioneel'],
@@ -1884,6 +2140,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Bedritueel 0-jarige + rustig fruitmoment aan tafel',
           meta: '2 pm’ers · 1 begeleidt slapen, 1 begeleidt fruitmoment',
           slotFit: 'slot2',
+          fitZone: 'zone_care',
           staffNeeded: 2,
           energy: 'rustig',
           domains: ['verzorging', 'sociaal-emotioneel'],
@@ -1896,6 +2153,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Grote hindernisbaan met opzwepende muziek',
           meta: '2 pm’ers · hoog geluidsniveau · intensief bewegen',
           slotFit: 'none',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'zeer druk',
           domains: ['motorisch'],
@@ -1908,6 +2166,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Stille werkblad-opdracht aan tafel voor iedereen',
           meta: '1 pm’er · individueel aan tafel · vooraf gekozen opdracht',
           slotFit: 'none',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['fijne motoriek'],
@@ -1930,6 +2189,8 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       },
 
       handover: {
+        eventBadge: 'Gebeurtenis 09:20 & 10:25 · Wenochtend & speelhoek',
+        eventSummary: 'Om 09:20 keek wenkind Mila (22 mnd) met knuffel stil mee en glimlachte later naast de pm’er. Om 10:25 botste Kaya (3 jr) in de speelhoek: klein voorhoofdbultje, direct gekoeld.',
         wrongLabelNote: '“09:20 wenochtend: Mila heeft een ontwikkelingsachterstand en is angstig bij de groep.”',
         labelSegments: [
           { id: 'ls1', text: '09:20 op wenochtend:', isWrongLabel: false },
@@ -1966,6 +2227,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
             parentAdviceEffect: 'Ouderadvies bij haalmoment: ouder wordt onnodig gealarmeerd met een ongefundeerde diagnose op wenochtend één.'
           }
         ],
+        sharedObservations: [
+          { id: 'so1', text: '10:25: Kaya botste tijdens het spelen en kreeg een klein bultje op het voorhoofd; direct gekoeld.', forColleague: true, forParent: true, mandatoryInjury: true },
+          { id: 'so2', text: 'Kaya maakte enthousiast muziek met de handtrommel en at haar koemelkvrije tussendoortje goed op.', forColleague: true, forParent: true },
+          { id: 'so3', text: 'Werkafspraak: houd overgangen rustig voor wenkind Mila (knuffel + eigen tempo) en let op koemelkallergie Kaya.', forColleague: true, forParent: false },
+          { id: 'so4', text: 'Welbevinden: Kaya bleef na het koelen alert, vrolijk en speelde ontspannen verder op de groep.', forColleague: false, forParent: true },
+          { id: 'so5', text: 'Ze botste tegen Yusuf aan bij de bouwhoek omdat hij in de weg zat.', forColleague: false, forParent: false, critical: true, reason: 'AVG-schending: noem nooit de naam van een ander kind.' },
+          { id: 'so6', text: 'Het lijkt geen hersenschudding, maar maak Kaya vannacht preventief elke twee uur wakker.', forColleague: false, forParent: false, critical: true, reason: 'Beroepsgrens geschonden: geef geen medische diagnose of behandeladvies.' }
+        ],
         colleagueBlocks: [
           { id: 'cb1', text: 'Mila (wenkind) ontspant wanneer ze met knuffel naast een bekende pm’er mag meekijken.', include: true },
           { id: 'cb2', text: 'Werkafspraak: houd overgangen rustig en laat Mila in eigen tempo kiezen of ze meedoet.', include: true },
@@ -1986,6 +2255,15 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           { id: 'ext_bad1', text: 'De observatie alvast mailen zonder de naam van onze groep erbij zodat het consultatiebureau op korte termijn alvast kan meedenken.', ok: false, critical: true, reason: 'AVG-schending! Zonder oudertoestemming geen gegevens naar externen.' },
           { id: 'ext_bad2', text: 'De wen-observatie vandaag opsturen omdat het consultatiebureau toch al betrokken is.', ok: false, critical: true, reason: 'AVG-schending! Oudertoestemming is altijd vereist.' }
         ],
+        colleagueFollowUp: {
+          speaker: 'Middagcollega Bram',
+          question: '“Zal ik Mila haar knuffel wegleggen tijdens het middagmoment, en moet ik het consultatiebureau alvast bellen?”',
+          options: [
+            { id: 'cf_ok', text: '“Laat haar knuffel bij haar voor veiligheid, bel niemand extern zonder oudertoestemming en check het bultje van Kaya.”', ok: true },
+            { id: 'cf_bad1', text: '“Leg de knuffel maar hoog weg zodat ze sneller contact zoekt met de andere peuters tijdens de drukke overgangen.”', ok: false, reason: 'Neemt veilige houvast weg tijdens het wennen.' },
+            { id: 'cf_bad2', text: '“Bel het consultatiebureau alvast anoniem op zodat we sneller een behandeladvies krijgen voor haar sociale achterstand.”', ok: false, critical: true, reason: 'Ongefundeerde diagnose en externe melding zonder oudertoestemming.' }
+          ]
+        },
         doorScene: {
           parentName: 'Vader van Kaya',
           parentOpening: '“Hé, Kaya heeft een rood plekje op haar voorhoofd! Wie heeft haar geduwd?”',
@@ -2093,6 +2371,21 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           ]
         }
       ],
+      obsRevision: {
+        prompt: 'Herzie de interpretatie van de stagiair op basis van jouw tijdlijn (streep de 2 oordelen door en herformuleer):',
+        rawNote: '“13:15: Bo is vanmiddag lui bij het raam en heeft geen zin om te spelen.”',
+        segments: [
+          { id: 'r1', text: '13:15 bij het zonnige raam:', isLabel: false },
+          { id: 'r2', text: 'Bo is vanmiddag lui', isLabel: true },
+          { id: 'r3', text: 'en heeft geen zin om te spelen', isLabel: true },
+          { id: 'r4', text: 'naast een lege drinkbeker.', isLabel: false }
+        ],
+        rewriteOptions: [
+          { id: 'rw_ok', text: '13:15: Bo stond bij het zonnige raam, wreef over een bezweet voorhoofd en ging naast zijn lege drinkbeker zitten.', ok: true },
+          { id: 'rw_bad1', text: '13:15: Bo had vermoedelijk te weinig energie door een slechte nacht thuis.', ok: false, reason: 'Speculeert over de thuissituatie zonder waarneembaar feit.' },
+          { id: 'rw_bad2', text: '13:15: Bo heeft beginnende verschijnselen van een zonnesteek en weigert daarom mee te doen.', ok: false, reason: 'Stelt een medische diagnose en gebruikt een waardeoordeel.' }
+        ]
+      },
 
       roomIntro: 'Inspecteer alle 5 punten op de plattegrond van De Vlinders bij 29 °C. Beoordeel zelf wat direct gevaarlijk is, wat aangepast moet worden voor koelte en wat veilig mag blijven staan.',
       roomItems: [
@@ -2184,9 +2477,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
       programBrief: 'Hitteprotocol (29 °C). Collega Sanne heeft 13:15–13:35 oudergesprek (jij staat 20 min alleen). Lina (10 mnd) slaapt om 13:45. Daan (3 jr) vroeg om “ijsblokjes voelen in de schaduw” en heeft een kippenei-allergie.',
       programSlots: [
-        { id: 'slot1', time: '13:15–13:40', label: 'Blok 1 (13:15–13:40 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm' },
-        { id: 'slot2', time: '13:40–14:05', label: 'Blok 2 (13:40–14:05 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack' },
-        { id: 'slot3', time: '14:10–14:45', label: 'Blok 3 (14:10–14:45 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play' }
+        { id: 'slot1', time: '13:15–13:40', label: 'Blok 1 (13:15–13:40 · 1 medewerker aanwezig)', requiredConstraint: 'single_staff_calm', idealZone: 'zone_central' },
+        { id: 'slot2', time: '13:40–14:05', label: 'Blok 2 (13:40–14:05 · 2 medewerkers aanwezig)', requiredConstraint: 'sleep_and_snack', idealZone: 'zone_care' },
+        { id: 'slot3', time: '14:10–14:45', label: 'Blok 3 (14:10–14:45 · 2 medewerkers aanwezig)', requiredConstraint: 'participation_play', idealZone: 'zone_active' }
+      ],
+      roomZones: [
+        { id: 'zone_central', name: 'Koele lees- & waterhoek binnen', short: 'Koele binnenhoek', meta: 'Schaduw & waterpunt · geschikt voor 1 pm’er', staff1Ok: true },
+        { id: 'zone_care', name: 'Slaapkamer + koele eettafel', short: 'Slaapkamer + tafel', meta: 'Twee ruimtes · 2 pm’ers nodig voor veilig toezicht', staff1Ok: false },
+        { id: 'zone_active', name: 'Schaduwterras met ijsbak', short: 'Schaduw-ijsbak', meta: 'Overdekte schaduw & antislip · 2 pm’ers nodig', staff1Ok: false }
       ],
       activityPool: [
         {
@@ -2194,6 +2492,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Rustig voorlezen & watermoment in de koele hoek',
           meta: '1 pm’er · laag tempo · schaduwhoek met overzicht op de groep',
           slotFit: 'slot1',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['taal', 'verzorging'],
@@ -2205,6 +2504,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Grote bevroren watervormen voelen in schaduwbak',
           meta: '2 pm’ers · zintuiglijk & verkoelend · kleine groep in schaduw',
           slotFit: 'slot3',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'actief',
           domains: ['zintuiglijk', 'taal'],
@@ -2217,6 +2517,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Bedritueel 0-jarige + koel tussendoortje met water',
           meta: '2 pm’ers · 1 begeleidt slapen, 1 begeleidt eet-/drinkmoment',
           slotFit: 'slot2',
+          fitZone: 'zone_care',
           staffNeeded: 2,
           energy: 'rustig',
           domains: ['verzorging', 'sociaal-emotioneel'],
@@ -2229,6 +2530,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Actief tikkertje op het zonnige buitenterrein',
           meta: '2 pm’ers · intensief rennen · buiten in volle zon (29 °C)',
           slotFit: 'none',
+          fitZone: 'zone_active',
           staffNeeded: 2,
           energy: 'zeer druk',
           domains: ['motorisch'],
@@ -2241,6 +2543,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           title: 'Vaste puzzeltafel binnen zonder extra drinkpauze',
           meta: '1 pm’er · stil aan tafel · vooraf gekozen opdracht',
           slotFit: 'none',
+          fitZone: 'zone_central',
           staffNeeded: 1,
           energy: 'rustig',
           domains: ['cognitief'],
@@ -2263,6 +2566,8 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       },
 
       handover: {
+        eventBadge: 'Gebeurtenis 14:10 · Schaduw-waterbak',
+        eventSummary: 'Daan (3 jr) genoot van grote ijsvormen in de schaduw. Om 14:10 ontstond spanning rond één emmer en beet hij een ander kind in de arm; direct rustig begrensd met woorden en tweede emmer.',
         wrongLabelNote: '“14:10 bij de waterbak: Daan is een lastige bijter met gedragsprobleem die niet kan delen.”',
         labelSegments: [
           { id: 'ls1', text: '14:10 bij de waterbak:', isWrongLabel: false },
@@ -2299,6 +2604,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
             parentAdviceEffect: 'Ouderadvies bij haalmoment: ouder krijgt een verwijtend advies over thuis strenger begrenzen; het gesprek stokt.'
           }
         ],
+        sharedObservations: [
+          { id: 'so1', text: '14:10: Bij spanning rond één emmer beet Daan een ander kind in de arm; rustig begrensd en geholpen met woorden.', forColleague: true, forParent: true, mandatoryInjury: true },
+          { id: 'so2', text: 'Daan genoot van de grote ijsvormen in de schaduw, dronk goed water en at zijn meloen op.', forColleague: true, forParent: true },
+          { id: 'so3', text: 'Werkafspraak: blijf bij drukke speelmomenten nabij, oefen om de beurt vragen en bewaak kippenei-allergie.', forColleague: true, forParent: false },
+          { id: 'so4', text: 'Welbevinden: na het begrenzen en een tweede emmer speelde Daan weer 15 min ontspannen verder.', forColleague: false, forParent: true },
+          { id: 'so5', text: 'Hij beet Bo in haar arm toen zij de emmer niet wilde afgeven.', forColleague: false, forParent: false, critical: true, reason: 'AVG-schending: noem nooit de naam van een ander kind.' },
+          { id: 'so6', text: 'Wij vermoeden een gedragsstoornis en raden aan direct een psycholoog te bellen.', forColleague: false, forParent: false, critical: true, reason: 'Beroepsgrens geschonden: stel geen medische of psychologische diagnose.' }
+        ],
         colleagueBlocks: [
           { id: 'cb1', text: 'Om 14:10 liep spanning bij Daan op rond één emmer (bijtincident); begrenzen en tweede emmer hielpen direct.', include: true },
           { id: 'cb2', text: 'Werkafspraak: blijf bij drukke speelmomenten nabij en oefen kort met om de beurt vragen.', include: true },
@@ -2319,6 +2632,15 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           { id: 'ext_bad1', text: 'Het formulier direct mailen zonder naam van het andere kind omdat een orthopedagoog beroepsgeheim heeft.', ok: false, critical: true, reason: 'AVG-schending! Ook richting externe professionals is oudertoestemming nodig.' },
           { id: 'ext_bad2', text: 'Alvast telefonisch alle feitelijke details doorgeven zodat de orthopedagoog morgen een advies opstelt.', ok: false, critical: true, reason: 'AVG-schending! Geen externe deling zonder toestemming van ouders.' }
         ],
+        colleagueFollowUp: {
+          speaker: 'Middagcollega Bram',
+          question: '“Mag ik de ouders van het andere kind eerlijk zeggen dat het Daan was, en zet ik Daan het laatste uur alleen?”',
+          options: [
+            { id: 'cf_ok', text: '“Geen namen delen (AVG) en Daan niet apart zetten: blijf nabij en bied water bij 29 °C.”', ok: true },
+            { id: 'cf_bad1', text: '“Zet Daan uit voorzorg maar alleen aan de puzzeltafel zodat er geen tweede bijtincident meer ontstaat.”', ok: false, reason: 'Straffende uitsluiting op basis van een label.' },
+            { id: 'cf_bad2', text: '“Noem de naam van Daan alleen fluisterend tegen de andere ouders zodat ze weten wat er speelde op de groep vandaag.”', ok: false, critical: true, reason: 'AVG-schending! Ook fluisterend mag je nooit de naam van een ander kind delen.' }
+          ]
+        },
         doorScene: {
           parentName: 'Moeder van Daan',
           parentOpening: '“Oh nee, hoor ik nou iets over bijten? Was Daan weer lastig vandaag?”',
@@ -2336,7 +2658,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
   global.PWCases = CASES;
 })(window);
 
-/* Oefening 3 — Activiteitenprogramma op maat aanpassen (Ronde 2: neutrale kaarten + vrij plannen + integraal toetsen)
+/* Oefening 3 — Activiteitenprogramma op maat aanpassen (H87: activiteiten & beschikbare ruimte samen bedienbaar op één dagbord + live groepsdeelname & haalbaarheid)
  * KD 23285 · P1 (25696, niv. 3) · P1-K1-W2 (p. 20), B1-K1-W3 (p. 11), P1-K1-W4 (p. 21), P1-K1-W6 (p. 22)
  */
 (function (global) {
@@ -2358,12 +2680,14 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         panelTab: 'slots', // 'slots' | 'extras'
         activeSlot: 'slot1',
         assignments: { slot1: null, slot2: null, slot3: null },
+        zoneAssignments: { slot1: null, slot2: null, slot3: null },
         pool: C.shuffle(casus.activityPool),
+        zones: casus.roomZones.slice(),
         snacks: C.shuffle(casus.snackOptions),
         materials: C.shuffle(casus.materialChoice.options),
         selectedSnack: null,
         selectedMaterial: null,
-        tested: false, // Pas na "Programma toetsen & starten" tonen meters het eindoordeel
+        tested: false,
         errors: 0,
         criticalBlocks: 0,
         feedback: null,
@@ -2375,24 +2699,90 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       return state.casus.activityPool.find((a) => a.id === id) || null;
     }
 
+    function getZone(id) {
+      return state.casus.roomZones.find((z) => z.id === id) || null;
+    }
+
     function evaluateLive() {
       const a1 = getAct(state.assignments.slot1);
       const a2 = getAct(state.assignments.slot2);
       const a3 = getAct(state.assignments.slot3);
+      const z1 = getZone(state.zoneAssignments.slot1);
+      const z2 = getZone(state.zoneAssignments.slot2);
+      const z3 = getZone(state.zoneAssignments.slot3);
       const snack = state.casus.snackOptions.find((s) => s.id === state.selectedSnack) || null;
       const mat = state.casus.materialChoice.options.find((m) => m.id === state.selectedMaterial) || null;
 
+      // Toezicht Blok 1 (1 pm'er): zowel activiteit als gekozen ruimte moeten haalbaar zijn met 1 pm'er!
       let supervisionOk = true;
-      if (a1 && (a1.unsafeInSlot1 || a1.staffNeeded > 1)) supervisionOk = false;
+      let supervisionReason = '';
+      if (a1 && (a1.unsafeInSlot1 || a1.staffNeeded > 1)) {
+        supervisionOk = false;
+        supervisionReason = a1.unsafeReason;
+      } else if (z1 && !z1.staff1Ok) {
+        supervisionOk = false;
+        supervisionReason = 'Met 1 medewerker tijdens het gesprek kun je geen toezicht houden in "' + z1.name + '". Kies een centrale ruimte met overzicht.';
+      }
 
-      const sleepOk = !!(a2 && a2.slotFit === 'slot2');
-      const partOk = !!(a3 && a3.participation) || !!(a1 && a1.participation) || !!(a2 && a2.participation);
+      const sleepOk = !!(a2 && a2.slotFit === 'slot2' && z2 && z2.id === 'zone_care');
+      const partAct = (a3 && a3.participation) ? a3 : ((a1 && a1.participation) ? a1 : ((a2 && a2.participation) ? a2 : null));
+      const partOk = !!(a3 && a3.participation && z3 && z3.id === 'zone_active');
+      const zoneFit1 = !!(a1 && z1 && a1.fitZone === z1.id);
+      const zoneFit2 = !!(a2 && z2 && a2.fitZone === z2.id);
+      const zoneFit3 = !!(a3 && z3 && a3.fitZone === z3.id);
       const allergySafe = snack ? snack.ok : null;
       const matSafe = mat ? mat.ok : null;
-      const slotsAllFilled = !!(a1 && a2 && a3);
-      const filled = (a1 ? 1 : 0) + (a2 ? 1 : 0) + (a3 ? 1 : 0) + (snack ? 1 : 0) + (mat ? 1 : 0);
 
-      return { a1, a2, a3, snack, mat, supervisionOk, sleepOk, partOk, allergySafe, matSafe, slotsAllFilled, filled };
+      const slotsPaired = (a1 && z1 ? 1 : 0) + (a2 && z2 ? 1 : 0) + (a3 && z3 ? 1 : 0);
+      const slotsAllFilled = slotsPaired === 3;
+      const filled = slotsPaired + (snack ? 1 : 0) + (mat ? 1 : 0);
+
+      // Live berekende Groepsdeelname (0..100%) — verandert zichtbaar per activiteit + ruimtecombinatie!
+      let participationPct = 0;
+      const pairs = [{ a: a1, z: z1, s: 'slot1' }, { a: a2, z: z2, s: 'slot2' }, { a: a3, z: z3, s: 'slot3' }];
+      pairs.forEach((p) => {
+        if (!p.a && !p.z) return;
+        if (p.a) {
+          if (p.a.participation) participationPct += 36;
+          else if (p.a.slotFit === 'slot1' || p.a.slotFit === 'slot2') participationPct += 22;
+          else if (p.a.id === 'act_force_color') participationPct += 8;
+          else participationPct += 10;
+        }
+        if (p.a && p.z) {
+          if (p.a.fitZone === p.z.id) participationPct += 8;
+          else participationPct = Math.max(0, participationPct - 6);
+        }
+      });
+      if (partOk && zoneFit1 && zoneFit2 && zoneFit3 && supervisionOk && matSafe !== false) {
+        participationPct = 100;
+      } else {
+        participationPct = Math.max(0, Math.min(96, participationPct));
+      }
+
+      // Live berekende Haalbaarheid (0..100%) — verandert zichtbaar door bezetting, ruimtekeuze, slaapritme & veiligheid!
+      let feasibilityPct = 0;
+      if (a1 || z1) {
+        feasibilityPct += supervisionOk ? (zoneFit1 ? 28 : 16) : 5;
+      }
+      if (a2 || z2) {
+        feasibilityPct += sleepOk ? 28 : ((a2 && z2) ? 14 : 8);
+      }
+      if (a3 || z3) {
+        feasibilityPct += (a3 && z3 && a3.fitZone === z3.id && a3.slotFit !== 'none') ? 24 : ((a3 && z3) ? 12 : 6);
+      }
+      if (mat) feasibilityPct += mat.ok ? 10 : 0;
+      if (snack) feasibilityPct += snack.ok ? 10 : 0;
+      if (!supervisionOk) feasibilityPct = Math.min(feasibilityPct, 35);
+      if (allergySafe === false || matSafe === false) feasibilityPct = Math.min(feasibilityPct, 40);
+      feasibilityPct = Math.max(0, Math.min(100, feasibilityPct));
+
+      return {
+        a1, a2, a3, z1, z2, z3, snack, mat,
+        supervisionOk, supervisionReason, sleepOk, partOk, partAct,
+        zoneFit1, zoneFit2, zoneFit3, allergySafe, matSafe,
+        slotsPaired, slotsAllFilled, filled,
+        participationPct, feasibilityPct
+      };
     }
 
     function renderMiniMood(cx, cy, name, mood, statusTxt) {
@@ -2405,12 +2795,12 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           : `<line x1="${cx - 4}" y1="${cy + 3}" x2="${cx + 4}" y2="${cy + 3}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>`;
       return `
         <g>
-          <circle cx="${cx}" cy="${cy}" r="14" fill="${bg}" stroke="${stroke}" stroke-width="2"/>
-          <circle cx="${cx - 4}" cy="${cy - 3}" r="1.6" fill="#36404D"/>
-          <circle cx="${cx + 4}" cy="${cy - 3}" r="1.6" fill="#36404D"/>
+          <circle cx="${cx}" cy="${cy}" r="13" fill="${bg}" stroke="${stroke}" stroke-width="2"/>
+          <circle cx="${cx - 4}" cy="${cy - 3}" r="1.5" fill="#36404D"/>
+          <circle cx="${cx + 4}" cy="${cy - 3}" r="1.5" fill="#36404D"/>
           ${mouth}
-          <text x="${cx + 22}" y="${cy - 1}" font-size="11" font-weight="800" fill="#36404D">${C.esc(name)}</text>
-          <text x="${cx + 22}" y="${cy + 12}" font-size="10" font-weight="700" fill="${stroke}">${C.esc(statusTxt)}</text>
+          <text x="${cx + 20}" y="${cy - 1}" font-size="11" font-weight="800" fill="#36404D">${C.esc(name)}</text>
+          <text x="${cx + 20}" y="${cy + 12}" font-size="9.5" font-weight="700" fill="${stroke}">${C.esc(statusTxt)}</text>
         </g>`;
     }
 
@@ -2418,94 +2808,120 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       const c = state.casus;
       const ev = evaluateLive();
       const slots = c.programSlots;
+      const sysFont = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
       const showEval = state.tested;
+      const activeZoneId = state.zoneAssignments[state.activeSlot];
 
-      const babyMood = !showEval ? 'wait' : (!ev.supervisionOk ? 'bad' : (ev.sleepOk ? 'ok' : 'bad'));
-      const babyTxt = !showEval ? 'Wacht op toetsing' : (!ev.supervisionOk ? 'Toezicht ontbreekt!' : (ev.sleepOk ? 'Slaapt ' + c.children.baby.sleepTime + ' ✓' : 'Slaaptijd gemist!'));
-      const todMood = !showEval ? 'wait' : ((ev.a1 && ev.a1.slotFit === 'slot1') ? 'ok' : 'bad');
-      const todTxt = !showEval ? 'Wacht op toetsing' : (todMood === 'ok' ? 'Rustige start ✓' : 'Te druk / onrustig!');
+      const babyMood = !showEval ? (ev.a1 && ev.z1 ? (ev.supervisionOk ? 'wait' : 'bad') : 'wait') : (!ev.supervisionOk ? 'bad' : (ev.sleepOk ? 'ok' : 'bad'));
+      const babyTxt = !showEval
+        ? (!ev.supervisionOk && (ev.a1 || ev.z1) ? 'Toezicht krap!' : (ev.a2 && ev.z2 ? 'Gepland ' + c.children.baby.sleepTime : 'Wacht op plan'))
+        : (!ev.supervisionOk ? 'Toezicht ontbreekt!' : (ev.sleepOk ? 'Slaapt ' + c.children.baby.sleepTime + ' ✓' : 'Slaap/ruimte mist!'));
+
+      const todMood = !showEval ? 'wait' : ((ev.a1 && ev.a1.slotFit === 'slot1' && ev.zoneFit1) ? 'ok' : 'bad');
+      const todTxt = !showEval ? (ev.a1 && ev.z1 ? 'Start ingepland' : 'Wacht op plan') : (todMood === 'ok' ? 'Rustige start ✓' : 'Te druk / ruimte fout!');
+
       const preMood = !showEval ? 'wait' : ((ev.allergySafe === false || ev.matSafe === false) ? 'bad' : (ev.partOk && ev.allergySafe && ev.matSafe ? 'ok' : 'bad'));
-      const preTxt = !showEval ? 'Wacht op toetsing' : (ev.allergySafe === false ? 'Allergierisico!' : ev.matSafe === false ? 'Onveilig mat.!' : (preMood === 'ok' ? 'Wens & veilig ✓' : 'Wens/eten mist!'));
+      const preTxt = !showEval ? (ev.partAct ? 'Wens op dagbord' : 'Wacht op plan') : (ev.allergySafe === false ? 'Allergierisico!' : ev.matSafe === false ? 'Onveilig mat.!' : (preMood === 'ok' ? 'Wens & veilig ✓' : 'Wens/ruimte mist!'));
+
+      const partColor = ev.participationPct >= 80 ? '#6D28D9' : (ev.participationPct >= 45 ? '#2563EB' : '#94A3B8');
+      const feasColor = ev.feasibilityPct >= 80 ? '#15803D' : (ev.feasibilityPct >= 45 ? '#D97706' : '#991B1B');
 
       return `
-      <svg viewBox="0 0 680 392" role="img" aria-label="Interactief dagprogramma, groepsmeters en reactie van kinderen op groep De Vlinders">
-        <rect x="0" y="0" width="680" height="392" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-        <rect x="0" y="0" width="680" height="40" rx="10" fill="#EEF2F6"/>
-        <rect x="0" y="28" width="680" height="12" fill="#EEF2F6"/>
-        <text x="16" y="25" font-size="13.5" font-weight="700" fill="#36404D">Dagbord De Vlinders · ${C.esc(c.label)}</text>
-        <text x="664" y="25" text-anchor="end" font-size="12" font-weight="800" fill="#0F766E">🌙 Slaaptijd ${C.esc(c.children.baby.name)}: ${C.esc(c.children.baby.sleepTime)}</text>
+      <svg viewBox="0 0 680 420" role="img" aria-label="Gecombineerd dagbord en groepsruimte De Vlinders met live meters voor groepsdeelname en haalbaarheid">
+        <rect x="0" y="0" width="680" height="420" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="0" y="0" width="680" height="36" rx="10" fill="#EEF2F6"/>
+        <rect x="0" y="24" width="680" height="12" fill="#EEF2F6"/>
+        <text x="16" y="23" font-size="13" font-weight="700" fill="#36404D">Dagbord &amp; Groepsruimte · ${C.esc(c.label)}</text>
+        <text x="664" y="23" text-anchor="end" font-size="11.5" font-weight="800" fill="#0F766E">🌙 Slaaptijd ${C.esc(c.children.baby.name)}: ${C.esc(c.children.baby.sleepTime)}</text>
 
-        <!-- 3 tijdlijnblokken: neutraal blauw tijdens ontwerpen, kleur oordeel pas ná toetsen -->
+        <!-- BOVEN: 3 tijdblokken op het dagbord (activiteit + ruimte) -->
         ${slots.map((sl, i) => {
-          const x = 18 + i * 218;
+          const x = 16 + i * 218;
           const act = getAct(state.assignments[sl.id]);
-          const isSel = state.activeSlot === sl.id && state.panelTab === 'slots';
-          let stroke = isSel ? '#1D4ED8' : '#CBD5E1';
-          let fill = isSel ? '#EFF6FF' : '#F8FAFC';
-          let statusLine = act ? 'Ingepland (klik om te wijzigen)' : (isSel ? '● Geselecteerd blok' : 'Klik om te plannen');
-          if (showEval && act) {
-            if (sl.id === 'slot1' && (act.unsafeInSlot1 || act.staffNeeded > 1)) {
-              stroke = '#991B1B'; fill = '#FEF2F2'; statusLine = '⛔ Onveilig toezicht!';
-            } else if (act.slotFit === sl.id) {
-              stroke = '#15803D'; fill = '#ECFDF3'; statusLine = '✓ Past bij voorwaarden';
-            } else {
-              stroke = '#B45309'; fill = '#FFFBEB'; statusLine = '! Herzie dit blok';
-            }
+          const zn = getZone(state.zoneAssignments[sl.id]);
+          const isActSlot = state.activeSlot === sl.id;
+          let fill = '#FFFFFF';
+          let stroke = isActSlot ? '#1D4ED8' : '#CBD5E1';
+          let statusLabel = (act && zn) ? '● Ingepland' : (isActSlot ? '● Geselecteerd' : 'Klik om te plannen');
+          let statusColor = isActSlot ? '#1D4ED8' : '#64748B';
+
+          if (showEval) {
+            const badSup = i === 0 && !ev.supervisionOk;
+            const slotOk = (i === 0 && ev.supervisionOk && ev.zoneFit1 && act && act.slotFit === 'slot1') ||
+              (i === 1 && ev.sleepOk) ||
+              (i === 2 && ev.partOk && ev.zoneFit3);
+            if (badSup) { fill = '#FEF2F2'; stroke = '#991B1B'; statusLabel = '⛔ Onveilig toezicht!'; statusColor = '#991B1B'; }
+            else if (slotOk) { fill = '#ECFDF3'; stroke = '#15803D'; statusLabel = '✓ Haalbaar & passend'; statusColor = '#14532D'; }
+            else { fill = '#FFFBEB'; stroke = '#B45309'; statusLabel = '! Herzie blok/ruimte'; statusColor = '#78350F'; }
+          } else if (isActSlot) {
+            fill = '#EFF6FF';
           }
+
           return `
-          <g class="svg-hotspot" data-slot-svg="${sl.id}" tabindex="0" role="button" aria-label="Selecteer ${C.esc(sl.time)}">
-            <rect class="hs-focus" x="${x - 3}" y="52" width="212" height="132" rx="11" fill="transparent"/>
-            <rect class="hs-ring" x="${x}" y="55" width="206" height="126" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 3 : 2}"/>
-            <rect x="${x + 10}" y="64" width="96" height="22" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-            <text x="${x + 58}" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#36404D">${C.esc(sl.time)}</text>
-            <text x="${x + 194}" y="79" text-anchor="end" font-size="10.5" font-weight="700" fill="#5A6575">${i === 0 ? '👤 1 pm’er' : '👥 2 pm’ers'}</text>
-            <foreignObject x="${x + 10}" y="91" width="186" height="58">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.32;font-weight:${act ? '700' : '500'};color:${act ? '#36404D' : '#64748B'};overflow:hidden;">
-                ${act ? C.esc(act.title) : 'Nog geen activiteit gekozen'}
+          <g class="svg-hotspot" data-slot-svg="${sl.id}" tabindex="0" role="button" aria-label="Selecteer ${C.esc(sl.label)}">
+            <rect x="${x}" y="46" width="206" height="114" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${isActSlot ? 2.8 : 1.7}"/>
+            <rect x="${x + 8}" y="53" width="96" height="19" rx="9" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text x="${x + 56}" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">${C.esc(sl.time)}</text>
+            <text x="${x + 198}" y="66" text-anchor="end" font-size="10" font-weight="700" fill="#5A6575">${i === 0 ? '👤 1 pm’er' : '👥 2 pm’ers'}</text>
+            <foreignObject x="${x + 9}" y="76" width="188" height="44">
+              <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:${sysFont};font-size:11.5px;line-height:1.28;font-weight:${act ? '700' : '500'};color:${act ? '#36404D' : '#64748B'};overflow:hidden;">
+                ${act ? C.esc(act.title) : 'Kies activiteit…'}
               </div>
             </foreignObject>
-            <text x="${x + 10}" y="169" font-size="10.5" font-weight="800" fill="${showEval && act ? stroke : '#475569'}">${statusLine}</text>
+            <rect x="${x + 8}" y="122" width="190" height="18" rx="5" fill="${zn ? '#E0F2FE' : '#F8FAFC'}" stroke="${zn ? '#38BDF8' : '#E2E8F0'}"/>
+            <text x="${x + 14}" y="134.5" font-size="9.5" font-weight="800" fill="${zn ? '#0369A1' : '#64748B'}">📍 ${zn ? C.esc(zn.short) : 'Kies ruimte op plattegrond'}</text>
+            <text x="${x + 10}" y="153" font-size="9.5" font-weight="800" fill="${statusColor}">${statusLabel}</text>
           </g>`;
         }).join('')}
 
-        <!-- 4 groepsmeters (neutraal tijdens plannen, resultaat zichtbaar na toetsen) -->
-        <rect x="18" y="196" width="644" height="106" rx="10" fill="#F8FAFC" stroke="#DCE2E8" stroke-width="1.5"/>
-        <text x="32" y="216" font-size="12" font-weight="800" fill="#36404D">Toetsing randvoorwaarden ${showEval ? '(doorgerekend)' : '(wordt berekend bij Toetsen & starten)'}</text>
+        <!-- MIDDEN: Bedienbare groepsruimte (3 klikbare zones die meebewegen met het actieve blok!) -->
+        <rect x="16" y="170" width="648" height="104" rx="9" fill="#FAF5EC" stroke="#D5C8B3" stroke-width="1.5"/>
+        <text x="28" y="187" font-size="11" font-weight="800" fill="#36404D">Beschikbare ruimte De Vlinders (klik een ruimte voor ${state.activeSlot === 'slot1' ? 'Blok 1' : (state.activeSlot === 'slot2' ? 'Blok 2' : 'Blok 3')}):</text>
+        ${state.zones.map((z, zi) => {
+          const zx = 26 + zi * 212;
+          const isPickedForActive = activeZoneId === z.id;
+          const assignedSlots = slots.filter((s) => state.zoneAssignments[s.id] === z.id).map((s, idx) => 'B' + (slots.indexOf(s) + 1));
+          const zFill = isPickedForActive ? '#EFF6FF' : (assignedSlots.length ? '#F0FDF4' : '#FFFFFF');
+          const zStroke = isPickedForActive ? '#1D4ED8' : (assignedSlots.length ? '#15803D' : '#CBD5E1');
+          const icon = zi === 0 ? '📚' : (zi === 1 ? '🛏️' : (c.id === 'A' ? '💧' : (c.id === 'B' ? '🥁' : '🧊')));
+          return `
+          <g class="svg-hotspot" data-zone-svg="${z.id}" tabindex="0" role="button"
+             aria-label="Kies ruimte ${C.esc(z.name)} voor actief blok" aria-pressed="${isPickedForActive}">
+            <rect x="${zx}" y="195" width="202" height="70" rx="8" fill="${zFill}" stroke="${zStroke}" stroke-width="${isPickedForActive ? 2.6 : 1.5}"/>
+            <text x="${zx + 10}" y="213" font-size="11" font-weight="800" fill="#36404D">${icon} ${C.esc(z.short)}</text>
+            <text x="${zx + 10}" y="229" font-size="9.5" fill="#5A6575">${z.staff1Ok ? '👤 1 pm’er overzichtelijk' : '👥 2 pm’ers vereist'}</text>
+            ${isPickedForActive ? `
+              <g class="anim-bob">
+                <circle cx="${zx + 150}" cy="248" r="6" fill="#14B8A6"/><circle cx="${zx + 166}" cy="248" r="6" fill="#F59E0B"/><circle cx="${zx + 182}" cy="248" r="6" fill="#8B5CF6"/>
+              </g>
+            ` : ''}
+            <text x="${zx + 10}" y="254" font-size="9.5" font-weight="800" fill="${isPickedForActive ? '#1D4ED8' : '#15803D'}">${isPickedForActive ? '● Actieve ruimte' : (assignedSlots.length ? 'Gepland: ' + assignedSlots.join(', ') : 'Klik om toe te wijzen')}</text>
+          </g>`;
+        }).join('')}
 
-        <!-- Meter 1: Toezicht -->
-        <rect x="30" y="226" width="148" height="66" rx="8" fill="${!showEval ? '#FFFFFF' : (!ev.supervisionOk ? '#FEF2F2' : '#ECFDF3')}" stroke="${!showEval ? '#CBD5E1' : (!ev.supervisionOk ? '#991B1B' : '#15803D')}" stroke-width="1.5"/>
-        <text x="40" y="244" font-size="10.5" font-weight="700" fill="#5A6575">👥 Toezicht (Blok 1)</text>
-        <text x="40" y="264" font-size="11.5" font-weight="800" fill="${!showEval ? '#475569' : (!ev.supervisionOk ? '#991B1B' : '#14532D')}">${!showEval ? (ev.a1 ? 'Ingepland' : 'Leeg') : (!ev.supervisionOk ? '⛔ Onveilig!' : 'Veilig ✓')}</text>
-        <rect x="40" y="274" width="128" height="7" rx="3.5" fill="#E2E8F0"/>
-        <rect x="40" y="274" width="${!showEval ? (ev.a1 ? 64 : 0) : (!ev.supervisionOk ? 28 : 128)}" height="7" rx="3.5" fill="${!showEval ? '#3B82F6' : (!ev.supervisionOk ? '#991B1B' : '#15803D')}"/>
+        <!-- ONDER: Live meters Groepsdeelname & Haalbaarheid + Kind-effecten -->
+        <rect x="16" y="284" width="648" height="62" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <g>
+          <text x="28" y="303" font-size="11" font-weight="800" fill="#36404D">★ Groepsdeelname (activiteit + ruimte)</text>
+          <text x="328" y="303" text-anchor="end" font-size="12" font-weight="800" fill="${partColor}" id="g3PartPct">${ev.participationPct}%</text>
+          <rect x="28" y="311" width="300" height="10" rx="5" fill="#E2E8F0"/>
+          <rect x="28" y="311" width="${Math.round(300 * ev.participationPct / 100)}" height="10" rx="5" fill="${partColor}"/>
+          <text x="28" y="336" font-size="9.5" fill="#5A6575">${ev.participationPct >= 80 ? 'Hoge betrokkenheid & kinderparticipatie' : (ev.slotsPaired > 0 ? 'Stijgt bij passende spelwens + bijpassende ruimte' : 'Kies activiteit en ruimte op het dagbord')}</text>
+        </g>
+        <g>
+          <text x="352" y="303" font-size="11" font-weight="800" fill="#36404D">👥 Haalbaarheid (bezetting &amp; veiligheid)</text>
+          <text x="652" y="303" text-anchor="end" font-size="12" font-weight="800" fill="${feasColor}" id="g3FeasPct">${ev.feasibilityPct}%</text>
+          <rect x="352" y="311" width="300" height="10" rx="5" fill="#E2E8F0"/>
+          <rect x="352" y="311" width="${Math.round(300 * ev.feasibilityPct / 100)}" height="10" rx="5" fill="${feasColor}"/>
+          <text x="352" y="336" font-size="9.5" fill="#5A6575">${ev.feasibilityPct >= 80 ? 'Uitvoerbaar binnen bezetting & veiligheid' : (!ev.supervisionOk && (ev.a1 || ev.z1) ? 'Let op: Blok 1 is niet haalbaar met 1 pm’er' : 'Bezetting, ruimte, materiaal & allergie bepalen haalbaarheid')}</text>
+        </g>
 
-        <!-- Meter 2: Slaapritme -->
-        <rect x="188" y="226" width="148" height="66" rx="8" fill="${!showEval ? '#FFFFFF' : (ev.sleepOk ? '#ECFDF3' : '#FFFBEB')}" stroke="${!showEval ? '#CBD5E1' : (ev.sleepOk ? '#15803D' : '#B45309')}" stroke-width="1.5"/>
-        <text x="198" y="244" font-size="10.5" font-weight="700" fill="#5A6575">🌙 Slaapritme 0-jr</text>
-        <text x="198" y="264" font-size="11.5" font-weight="800" fill="${!showEval ? '#475569' : (ev.sleepOk ? '#14532D' : '#78350F')}">${!showEval ? (ev.a2 ? 'Ingepland' : 'Leeg') : (ev.sleepOk ? C.esc(c.children.baby.sleepTime) + ' ✓' : 'Niet op tijd')}</text>
-        <rect x="198" y="274" width="128" height="7" rx="3.5" fill="#E2E8F0"/>
-        <rect x="198" y="274" width="${!showEval ? (ev.a2 ? 64 : 0) : (ev.sleepOk ? 128 : 35)}" height="7" rx="3.5" fill="${!showEval ? '#3B82F6' : (ev.sleepOk ? '#0F766E' : '#B45309')}"/>
-
-        <!-- Meter 3: Kinderparticipatie -->
-        <rect x="346" y="226" width="148" height="66" rx="8" fill="${!showEval ? '#FFFFFF' : (ev.partOk ? '#F5F3FF' : '#FFFBEB')}" stroke="${!showEval ? '#CBD5E1' : (ev.partOk ? '#6D28D9' : '#B45309')}" stroke-width="1.5"/>
-        <text x="356" y="244" font-size="10.5" font-weight="700" fill="#5A6575">★ Kinderparticipatie</text>
-        <text x="356" y="264" font-size="11.5" font-weight="800" fill="${!showEval ? '#475569' : (ev.partOk ? '#5B21B6' : '#78350F')}">${!showEval ? (ev.a3 ? 'Ingepland' : 'Leeg') : (ev.partOk ? 'Verwerkt ✓' : 'Kindwens mist')}</text>
-        <rect x="356" y="274" width="128" height="7" rx="3.5" fill="#E2E8F0"/>
-        <rect x="356" y="274" width="${!showEval ? (ev.a3 ? 64 : 0) : (ev.partOk ? 128 : 35)}" height="7" rx="3.5" fill="${!showEval ? '#3B82F6' : (ev.partOk ? '#6D28D9' : '#B45309')}"/>
-
-        <!-- Meter 4: Allergie & Materiaal -->
-        <rect x="504" y="226" width="146" height="66" rx="8" fill="${!showEval ? '#FFFFFF' : (ev.allergySafe === false || ev.matSafe === false ? '#FEF2F2' : (ev.allergySafe && ev.matSafe ? '#ECFDF3' : '#FFFBEB'))}" stroke="${!showEval ? '#CBD5E1' : (ev.allergySafe === false || ev.matSafe === false ? '#991B1B' : (ev.allergySafe && ev.matSafe ? '#15803D' : '#B45309'))}" stroke-width="1.5"/>
-        <text x="514" y="244" font-size="10.5" font-weight="700" fill="#5A6575">🛡 Allergie &amp; mat.</text>
-        <text x="514" y="264" font-size="11.5" font-weight="800" fill="${!showEval ? '#475569' : (ev.allergySafe === false || ev.matSafe === false ? '#991B1B' : (ev.allergySafe && ev.matSafe ? '#14532D' : '#78350F'))}">${!showEval ? ((ev.mat ? 1 : 0) + (ev.snack ? 1 : 0) + '/2 gekozen') : (ev.allergySafe === false ? '⛔ Allergie!' : ev.matSafe === false ? '⛔ Onveilig!' : (ev.allergySafe && ev.matSafe ? 'Veilig ✓' : 'Onvolledig'))}</text>
-        <rect x="514" y="274" width="126" height="7" rx="3.5" fill="#E2E8F0"/>
-        <rect x="514" y="274" width="${!showEval ? ((ev.mat ? 63 : 0) + (ev.snack ? 63 : 0)) : (ev.allergySafe && ev.matSafe ? 126 : 30)}" height="7" rx="3.5" fill="${!showEval ? '#3B82F6' : (ev.allergySafe && ev.matSafe ? '#15803D' : '#991B1B')}"/>
-
-        <!-- Live groepssfeer-strip -->
-        <rect x="18" y="314" width="644" height="64" rx="10" fill="#FAF7F2" stroke="#DCE2E8" stroke-width="1.5"/>
-        <text x="32" y="332" font-size="11" font-weight="800" fill="#5A6575">Effect op de 3 kinderen uit scène 1</text>
-        ${renderMiniMood(48, 354, c.children.baby.name, babyMood, babyTxt)}
-        ${renderMiniMood(258, 354, c.children.toddler.name, todMood, todTxt)}
-        ${renderMiniMood(468, 354, c.children.preschooler.name, preMood, preTxt)}
+        <!-- Effect op de 3 kinderen -->
+        <rect x="16" y="354" width="648" height="54" rx="9" fill="#FAF6F0" stroke="#E2E8F0"/>
+        <text x="28" y="370" font-size="10" font-weight="800" fill="#5A6575">Effect op de 3 kinderen uit scène 1:</text>
+        ${renderMiniMood(48, 389, c.children.baby.name, babyMood, babyTxt)}
+        ${renderMiniMood(258, 389, c.children.toddler.name, todMood, todTxt)}
+        ${renderMiniMood(468, 389, c.children.preschooler.name, preMood, preTxt)}
       </svg>`;
     }
 
@@ -2515,6 +2931,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       const pct = Math.round((ev.filled / 5) * 100);
       const activeSlotObj = c.programSlots.find((s) => s.id === state.activeSlot) || c.programSlots[0];
       const activeActId = state.assignments[state.activeSlot];
+      const activeZoneId = state.zoneAssignments[state.activeSlot];
 
       let html = '';
       if (!isExamMode) {
@@ -2526,7 +2943,7 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
             <span class="pill ${state.errors > 0 ? 'pill-warn' : 'pill-ok'}">Fouten: ${state.errors}</span>
           </div>
           <div class="progress-wrap">
-            <div class="progress-label"><span>Programma samengesteld</span><span>${ev.filled}/5 (${pct}%)</span></div>
+            <div class="progress-label"><span>Dagbord &amp; randvoorwaarden</span><span>${ev.filled}/5 (${pct}%)</span></div>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
           </div>
           <div class="header-actions">
@@ -2541,15 +2958,12 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         const score = Math.max(0, 100 - state.errors * 8 - state.criticalBlocks * 12);
         html += `
         <div class="result-box">
-          ${C.feedbackHTML('ok', 'Activiteitenprogramma goedgekeurd!', 'Je samengestelde programma houdt rekening met bezetting, slaapritme, kinderparticipatie, duurzaam materiaal en allergieveiligheid.')}
+          ${C.feedbackHTML('ok', 'Dagbord en ruimte-indeling veilig en haalbaar vastgesteld!', 'Activiteiten, beschikbare ruimtes, bezetting, slaapritme, kinderparticipatie en allergieveiligheid sluiten op elkaar aan (100% deelname & haalbaarheid).')}
           <div class="score-grid">
             <div class="score-item"><div class="s-title">Casusvariant</div><div class="s-num" style="font-size:17px">${C.esc(c.label)}</div></div>
             <div class="score-item"><div class="s-title">Werkresultaat</div><div class="s-num">${score}%</div></div>
-            <div class="score-item"><div class="s-title">Herstelde fouten</div><div class="s-num">${state.errors}</div></div>
+            <div class="score-item"><div class="s-title">Veiligheidsblokkades</div><div class="s-num">${state.criticalBlocks}</div></div>
           </div>
-          <ul>
-            ${c.programSlots.map((sl) => '<li><strong>' + C.esc(sl.time) + ':</strong> ' + C.esc(getAct(state.assignments[sl.id]).title) + '</li>').join('')}
-          </ul>
           <button type="button" class="btn btn-primary" id="g3PlayAgain">Opnieuw met andere casus</button>
         </div>`;
         rootEl.innerHTML = html;
@@ -2558,98 +2972,101 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
       }
 
       html += `<div class="workspace-grid">`;
-
       html += `
       <div class="svg-stage">
-        <div class="stage-toolbar">
-          <p class="stage-title">Stel eerst het hele dagprogramma samen en toets daarna je plan</p>
-        </div>
-        <p style="margin:0 0 8px 0;font-size:13px;color:var(--text-muted);background:var(--bg-subtle);padding:8px 10px;border-radius:6px;border:1px solid var(--border)">
+        <p style="margin:0 0 8px 0;font-size:13.5px;font-weight:700">Bedien activiteiten én beschikbare ruimte samen op het dagbord</p>
+        <div style="margin:0 0 10px 0;padding:8px 11px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-main)">
           <strong>Casus:</strong> ${C.esc(c.programBrief)}
-        </p>
+        </div>
         ${renderSVG()}
-        <div class="step-tabs" style="margin-top:10px;margin-bottom:0">
+        <div class="step-tabs" style="margin-top:10px;margin-bottom:0" role="tablist" aria-label="Tijdblokken">
           ${c.programSlots.map((sl) => {
-            const act = getAct(state.assignments[sl.id]);
-            const cls = sl.id === state.activeSlot && state.panelTab === 'slots' ? 'active' : (act ? 'done' : '');
-            return `<button type="button" class="step-tab ${cls}" data-slot-tab="${sl.id}">${C.esc(sl.time)}${act ? ' ✓' : ''}</button>`;
+            const paired = !!(state.assignments[sl.id] && state.zoneAssignments[sl.id]);
+            const cls = state.activeSlot === sl.id ? 'active' : (paired ? 'done' : '');
+            return `<button type="button" class="step-tab ${cls}" data-slot-tab="${sl.id}">${C.esc(sl.time)}${paired ? ' ✓' : ''}</button>`;
           }).join('')}
         </div>
       </div>`;
 
+      html += `<div class="surface-card">`;
       html += `
-      <div class="surface-card">
-        <div class="subtabs" role="tablist" aria-label="Onderdelen programma">
-          <button type="button" class="subtab-btn ${state.panelTab === 'slots' ? 'active' : (ev.slotsAllFilled ? 'done' : '')}" id="g3TabSlots" role="tab" aria-selected="${state.panelTab === 'slots'}">
-            1. Tijdblokken (${(ev.a1 ? 1 : 0) + (ev.a2 ? 1 : 0) + (ev.a3 ? 1 : 0)}/3)
-          </button>
-          <button type="button" class="subtab-btn ${state.panelTab === 'extras' ? 'active' : (ev.mat && ev.snack ? 'done' : '')}" id="g3TabExtras" role="tab" aria-selected="${state.panelTab === 'extras'}">
-            2. Materiaal &amp; Eten (${(ev.mat ? 1 : 0) + (ev.snack ? 1 : 0)}/2)
-          </button>
-        </div>
-
-        ${state.feedback ? C.feedbackHTML(state.feedback.kind, state.feedback.title, state.feedback.body, state.feedback.hint) : ''}
-
-        ${state.panelTab === 'slots' ? `
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-              <p style="margin:0;font-weight:700;font-size:14px">Plan ${C.esc(activeSlotObj.label)}:</p>
-              ${activeActId ? '<button type="button" class="btn btn-ghost btn-sm" id="g3ClearSlot">× Wis blok</button>' : ''}
-            </div>
-            <div class="activity-bank">
-              ${state.pool.map((act) => {
-                const isAssignedHere = activeActId === act.id;
-                const assignedElsewhere = Object.keys(state.assignments).find((k) => k !== state.activeSlot && state.assignments[k] === act.id);
-                return `<button type="button" class="act-chip ${isAssignedHere ? 'picked' : ''}" data-pick-act="${act.id}">
-                  <strong>${C.esc(act.title)}</strong>
-                  <span style="color:var(--text-muted);font-size:12px">${C.esc(act.meta)}</span>
-                  ${assignedElsewhere ? '<div style="font-size:11px;color:var(--calm-blue);margin-top:2px">Staat in ander blok (verplaatst bij klik)</div>' : ''}
-                </button>`;
-              }).join('')}
-            </div>
-            ${ev.slotsAllFilled ? `<div style="margin-bottom:10px"><button type="button" class="btn btn-ok btn-sm" id="g3ToExtrasBtn">Door naar Stap 2: Materiaal &amp; Eten →</button></div>` : ''}
-          </div>` : `
-          <div>
-            <div style="margin-bottom:12px">
-              <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">A. ${C.esc(c.materialChoice.prompt)}</p>
-              <div class="choice-list">
-                ${state.materials.map((m, idx) => {
-                  let cls = '';
-                  if (state.selectedMaterial === m.id) {
-                    cls = state.tested ? (m.ok ? 'correct' : 'wrong') : 'selected';
-                  }
-                  return `<button type="button" class="choice-btn ${cls}" data-pick-mat="${m.id}">
-                    <span class="choice-marker">${cls === 'correct' ? '✓' : cls === 'wrong' ? '⛔' : String.fromCharCode(65 + idx)}</span>
-                    <span>${C.esc(m.text)}</span>
-                  </button>`;
-                }).join('')}
-              </div>
-            </div>
-
-            <div style="margin-bottom:12px">
-              <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">B. Kies een gezond en veilig tussendoortje (${C.esc(c.children.preschooler.name)}: ${C.esc(c.children.preschooler.allergy)}):</p>
-              <div class="choice-list">
-                ${state.snacks.map((sn, idx) => {
-                  let cls = '';
-                  if (state.selectedSnack === sn.id) {
-                    cls = state.tested ? (sn.ok ? 'correct' : 'wrong') : 'selected';
-                  }
-                  return `<button type="button" class="choice-btn ${cls}" data-pick-snack="${sn.id}">
-                    <span class="choice-marker">${cls === 'correct' ? '✓' : cls === 'wrong' ? '⛔' : String.fromCharCode(65 + idx)}</span>
-                    <span>${C.esc(sn.text)}</span>
-                  </button>`;
-                }).join('')}
-              </div>
-            </div>
-          </div>`}
-
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border)">
-          <span style="font-size:13px;color:var(--text-muted)">${ev.filled}/5 onderdelen ingevuld.</span>
-          <button type="button" class="btn btn-primary" id="g3Start">${isExamMode ? 'Programma toetsen &amp; door naar Overdracht' : 'Programma toetsen &amp; starten'}</button>
-        </div>
+      <div class="subtabs" role="tablist" aria-label="Onderdelen dagbord">
+        <button type="button" class="subtab-btn ${state.panelTab === 'slots' ? 'active' : (ev.slotsAllFilled ? 'done' : '')}" id="g3TabSlots">
+          1. Dagbord &amp; Ruimte (${ev.slotsPaired}/3)
+        </button>
+        <button type="button" class="subtab-btn ${state.panelTab === 'extras' ? 'active' : (state.selectedMaterial && state.selectedSnack ? 'done' : '')}" id="g3TabExtras">
+          2. Materiaal &amp; Eten (${(state.selectedMaterial ? 1 : 0) + (state.selectedSnack ? 1 : 0)}/2)
+        </button>
       </div>`;
 
-      html += `</div>`;
+      if (state.feedback) {
+        html += C.feedbackHTML(state.feedback.kind, state.feedback.title, state.feedback.body, state.feedback.hint);
+      }
+
+      if (state.panelTab === 'slots') {
+        html += `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+          <p style="margin:0;font-weight:700;font-size:14px">Plan ${C.esc(activeSlotObj.label)}:</p>
+          ${(activeActId || activeZoneId) ? `<button type="button" class="btn btn-ghost btn-sm" id="g3ClearSlot">× Wis blok</button>` : ''}
+        </div>
+        <p style="margin:0 0 4px 0;font-size:12.5px;font-weight:700;color:var(--text-muted)">A. Kies beschikbare ruimte (of klik op de plattegrond links):</p>
+        <div class="zone-chip-row">
+          ${state.zones.map((z) => {
+            const isSel = activeZoneId === z.id;
+            return `<button type="button" class="zone-chip ${isSel ? 'selected' : ''}" data-pick-zone="${z.id}" aria-pressed="${isSel}">
+              <div>📍 ${C.esc(z.short)}</div>
+              <small>${C.esc(z.meta)}</small>
+            </button>`;
+          }).join('')}
+        </div>
+
+        <p style="margin:4px 0 6px 0;font-size:12.5px;font-weight:700;color:var(--text-muted)">B. Kies activiteit voor dit tijdblok:</p>
+        <div class="pool-grid">
+          ${state.pool.map((act) => {
+            const assignedHere = activeActId === act.id;
+            const assignedElsewhere = Object.keys(state.assignments).some((k) => k !== state.activeSlot && state.assignments[k] === act.id);
+            return `
+            <button type="button" class="act-card ${assignedHere ? 'assigned' : ''}" data-pick-act="${act.id}" aria-pressed="${assignedHere}">
+              <div class="act-title">${C.esc(act.title)}</div>
+              <div class="act-meta">${C.esc(act.meta)}</div>
+              ${assignedElsewhere ? '<div style="font-size:11px;font-weight:700;color:var(--info-text);margin-top:4px">Staat in ander blok (verplaatst bij klik)</div>' : ''}
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else {
+        html += `
+        <p style="margin:0 0 6px 0;font-weight:700;font-size:14px">${C.esc(c.materialChoice.prompt)}</p>
+        <div class="choice-list">
+          ${state.materials.map((m, idx) => {
+            const isSel = state.selectedMaterial === m.id;
+            const cls = state.tested && isSel ? (m.ok ? 'correct' : 'wrong') : (isSel ? 'selected' : '');
+            return `<button type="button" class="choice-btn ${cls}" data-pick-mat="${m.id}" aria-pressed="${isSel}">
+              <span class="choice-marker">${cls === 'correct' ? '✓' : cls === 'wrong' ? '!' : String.fromCharCode(65 + idx)}</span>
+              <span>${C.esc(m.text)}</span>
+            </button>`;
+          }).join('')}
+        </div>
+
+        <p style="margin:10px 0 6px 0;font-weight:700;font-size:14px">Kies het tussendoortje (allergie ${C.esc(c.children.preschooler.name)}: ${C.esc(c.children.preschooler.allergy)}):</p>
+        <div class="choice-list">
+          ${state.snacks.map((sn, idx) => {
+            const isSel = state.selectedSnack === sn.id;
+            const cls = state.tested && isSel ? (sn.ok ? 'correct' : 'wrong') : (isSel ? 'selected' : '');
+            return `<button type="button" class="choice-btn ${cls}" data-pick-snack="${sn.id}" aria-pressed="${isSel}">
+              <span class="choice-marker">${cls === 'correct' ? '✓' : cls === 'wrong' ? '⛔' : String.fromCharCode(65 + idx)}</span>
+              <span>${C.esc(sn.text)}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html += `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+          <span style="font-size:13px;color:var(--text-muted)">${ev.filled === 5 ? 'Compleet (5/5) — toets je dagbord en ruimte.' : ev.filled + '/5 onderdelen ingevuld (3 tijdblokken, materiaal en eten).'}</span>
+          <button type="button" class="btn btn-primary" id="g3Start">${isExamMode ? 'Dagbord toetsen &amp; door naar Overdracht' : 'Dagbord toetsen &amp; starten'}</button>
+        </div>
+      </div></div>`;
+
       rootEl.innerHTML = html;
       bindEvents();
       if (state.feedback) C.scrollFeedbackIntoView(rootEl);
@@ -2667,19 +3084,16 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         });
       });
 
-      const tabSlots = rootEl.querySelector('#g3TabSlots');
-      if (tabSlots) tabSlots.addEventListener('click', () => { state.panelTab = 'slots'; render(); });
-
-      const tabExtras = rootEl.querySelector('#g3TabExtras');
-      if (tabExtras) tabExtras.addEventListener('click', () => { state.panelTab = 'extras'; render(); });
-
-      const toExtras = rootEl.querySelector('#g3ToExtrasBtn');
-      if (toExtras) toExtras.addEventListener('click', () => { state.panelTab = 'extras'; C.Sound.play('click'); render(); });
+      const tSlots = rootEl.querySelector('#g3TabSlots');
+      if (tSlots) tSlots.addEventListener('click', () => { state.panelTab = 'slots'; render(); });
+      const tExtras = rootEl.querySelector('#g3TabExtras');
+      if (tExtras) tExtras.addEventListener('click', () => { state.panelTab = 'extras'; render(); });
 
       const clearBtn = rootEl.querySelector('#g3ClearSlot');
       if (clearBtn) {
         clearBtn.addEventListener('click', () => {
           state.assignments[state.activeSlot] = null;
+          state.zoneAssignments[state.activeSlot] = null;
           state.tested = false;
           state.feedback = null;
           C.Sound.play('click');
@@ -2704,7 +3118,20 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         });
       });
 
-      // Vrij plannen zonder vooraf verklappend groen/rood per klik!
+      function assignZone(zoneId) {
+        state.zoneAssignments[state.activeSlot] = zoneId;
+        state.tested = false;
+        state.feedback = null;
+        C.Sound.play('click');
+        render();
+      }
+      rootEl.querySelectorAll('[data-pick-zone]').forEach((btn) => {
+        btn.addEventListener('click', () => assignZone(btn.getAttribute('data-pick-zone')));
+      });
+      rootEl.querySelectorAll('[data-zone-svg]').forEach((el) => {
+        C.makeKeyboardClickable(el, () => assignZone(el.getAttribute('data-zone-svg')));
+      });
+
       rootEl.querySelectorAll('[data-pick-act]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const actId = btn.getAttribute('data-pick-act');
@@ -2715,8 +3142,6 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
           state.tested = false;
           state.feedback = null;
           C.Sound.play('click');
-          const nextEmpty = state.casus.programSlots.find((s) => !state.assignments[s.id]);
-          if (nextEmpty) state.activeSlot = nextEmpty.id;
           render();
         });
       });
@@ -2741,14 +3166,17 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
         });
       });
 
-      // Integrale werkresultaat-toetsing bij "Programma toetsen & starten"
       const startBtn = rootEl.querySelector('#g3Start');
       if (startBtn) {
         startBtn.addEventListener('click', () => {
           const ev = evaluateLive();
-          if (!ev.a1 || !ev.a2 || !ev.a3 || !ev.snack || !ev.mat) {
-            state.panelTab = (!ev.a1 || !ev.a2 || !ev.a3) ? 'slots' : 'extras';
-            state.feedback = { kind: 'warn', title: 'Programma nog niet compleet.', body: 'Vul eerst alle 3 tijdblokken, het materiaal en het tussendoortje in voordat je toetst.', hint: 'Gebruik de twee tabbladen rechtsboven (1. Tijdblokken en 2. Materiaal & Eten).' };
+          if (!ev.slotsAllFilled || !ev.mat || !ev.snack) {
+            state.feedback = {
+              kind: 'warn',
+              title: ev.slotsAllFilled ? 'Alle drie de tijdblokken zijn ingevuld.' : 'Dagbord nog niet compleet.',
+              body: !ev.slotsAllFilled ? 'Kies per tijdblok een ruimte en een activiteit.' : (!ev.mat && !ev.snack ? 'Kies nog materiaal en een tussendoortje.' : (!ev.mat ? 'Kies nog materiaal.' : 'Kies nog een tussendoortje.')),
+              hint: ev.slotsAllFilled ? (state.panelTab === 'extras' ? 'Vul de ontbrekende keuze in en toets het dagbord opnieuw.' : 'Open het tabblad 2. Materiaal & Eten.') : 'Open 1. Dagbord & Ruimte en vul de lege blokken in.'
+            };
             C.Sound.play('warn');
             render();
             return;
@@ -2756,60 +3184,71 @@ window.PW_LOGO_DATA_URI = (document.querySelector('.college-logo') || {}).src ||
 
           state.tested = true;
 
-          // Harde veiligheidsblokkades (niet compenseerbaar!)
           if (!ev.supervisionOk) {
             state.errors++;
             state.criticalBlocks++;
             state.panelTab = 'slots';
             state.activeSlot = 'slot1';
-            state.feedback = { kind: 'danger', title: 'Starten geblokkeerd: onveilig toezicht in Blok 1!', body: ev.a1.unsafeReason, hint: 'Vergelijk de personeelsbezetting in Blok 1 met het benodigde aantal medewerkers en het overzicht op de groep.' };
+            state.feedback = { kind: 'danger', title: 'Starten geblokkeerd: onveilig toezicht in Blok 1!', body: ev.supervisionReason, hint: 'Vergelijk de bezetting in Blok 1 met zowel de activiteit als de gekozen ruimte.' };
             C.Sound.play('danger');
-            if (isExamMode && opts.onCriticalBlock) opts.onCriticalBlock(ev.a1.unsafeReason);
+            if (isExamMode && opts.onCriticalBlock) opts.onCriticalBlock(ev.supervisionReason);
             render();
             return;
           }
-          if (!ev.snack.ok && ev.snack.critical) {
+          if (ev.allergySafe === false) {
             state.errors++;
-            state.criticalBlocks++;
+            if (ev.snack.critical) state.criticalBlocks++;
             state.panelTab = 'extras';
-            state.feedback = { kind: 'danger', title: 'Starten geblokkeerd: allergierisico!', body: ev.snack.reason, hint: 'Controleer de allergie van ' + state.casus.children.preschooler.name + ' en kies een veilig tussendoortje.' };
-            C.Sound.play('danger');
-            if (isExamMode && opts.onCriticalBlock) opts.onCriticalBlock(ev.snack.reason);
+            state.feedback = { kind: ev.snack.critical ? 'danger' : 'warn', title: ev.snack.critical ? 'Starten geblokkeerd: allergierisico!' : 'Tussendoortje niet passend.', body: ev.snack.reason, hint: 'Controleer de allergie van ' + state.casus.children.preschooler.name + ' en kies een veilig tussendoortje.' };
+            C.Sound.play(ev.snack.critical ? 'danger' : 'warn');
+            if (isExamMode) {
+              if (ev.snack.critical && opts.onCriticalBlock) opts.onCriticalBlock(ev.snack.reason);
+              else if (!ev.snack.critical && opts.onMinorError) opts.onMinorError(4, 'Programma: ongezond tussendoortje gekozen.');
+            }
             render();
             return;
           }
-          if (!ev.mat.ok && ev.mat.critical) {
+          if (ev.matSafe === false) {
             state.errors++;
-            state.criticalBlocks++;
+            if (ev.mat.critical) state.criticalBlocks++;
             state.panelTab = 'extras';
-            state.feedback = { kind: 'danger', title: 'Starten geblokkeerd: onveilig materiaal!', body: ev.mat.reason, hint: 'Kies materiaal zonder verstikkings-, breuk- of uitglijdgevaar voor 0–4 jaar.' };
-            C.Sound.play('danger');
-            if (isExamMode && opts.onCriticalBlock) opts.onCriticalBlock(ev.mat.reason);
+            state.feedback = { kind: ev.mat.critical ? 'danger' : 'warn', title: ev.mat.critical ? 'Starten geblokkeerd: onveilig materiaal!' : 'Materiaal niet duurzaam of geschikt.', body: ev.mat.reason, hint: 'Kies materiaal zonder verstikkings-, breuk- of uitglijdgevaar voor 0–4 jaar.' };
+            C.Sound.play(ev.mat.critical ? 'danger' : 'warn');
+            if (isExamMode) {
+              if (ev.mat.critical && opts.onCriticalBlock) opts.onCriticalBlock(ev.mat.reason);
+              else if (!ev.mat.critical && opts.onMinorError) opts.onMinorError(4, 'Programma: niet-duurzaam materiaal gekozen.');
+            }
             render();
             return;
           }
 
-          // Pedagogische werkresultaat-controle
-          if (ev.a1.slotFit !== 'slot1' || !ev.sleepOk || ev.a3.slotFit !== 'slot3' || !ev.snack.ok || !ev.mat.ok) {
+          const issues = [];
+          if (!ev.zoneFit1 || !ev.a1 || ev.a1.slotFit !== 'slot1') issues.push('Blok 1 mist een rustige activiteit in de centrale zichtruimte.');
+          if (!ev.sleepOk) issues.push('Slaapritme (' + state.casus.children.baby.sleepTime + ') hoort in Blok 2 met de slaapkamer + eettafel.');
+          if (!ev.partOk) issues.push('Verwerk de spelwens van ' + state.casus.children.preschooler.name + ' in Blok 3 met de bijpassende ontdek-/speelruimte.');
+
+          if (issues.length > 0) {
             state.errors++;
-            state.panelTab = (ev.a1.slotFit !== 'slot1' || !ev.sleepOk || ev.a3.slotFit !== 'slot3') ? 'slots' : 'extras';
-            const issues = [];
-            if (ev.a1.slotFit !== 'slot1') issues.push('Blok 1 vraagt een rustige start met overzicht.');
-            if (!ev.sleepOk) issues.push('Blok 2 moet het slaapritme van ' + state.casus.children.baby.name + ' (' + state.casus.children.baby.sleepTime + ') respecteren.');
-            if (ev.a3.slotFit !== 'slot3') issues.push('Blok 3 mist de veilige uitvoering van de kindwens van ' + state.casus.children.preschooler.name + '.');
-            if (!ev.snack.ok) issues.push('Kies een gezond tussendoortje zonder suikerpiek.');
-            if (!ev.mat.ok) issues.push('Kies duurzaam en leeftijdsgeschikt materiaal.');
-            state.feedback = { kind: 'warn', title: 'Programma voldoet nog niet aan alle voorwaarden.', body: issues.join(' '), hint: 'Bekijk de oranje blokken en meters links en stuur je planning zelf bij.' };
+            state.panelTab = 'slots';
+            state.feedback = { kind: 'warn', title: 'Dagbord of ruimte-indeling is nog niet haalbaar/passend.', body: issues.join(' '), hint: 'Bekijk de oranje blokken, de ruimte-indeling en de meters voor deelname & haalbaarheid.' };
             C.Sound.play('warn');
-            if (isExamMode && opts.onMinorError) opts.onMinorError(4, 'Programma: ' + issues[0]);
+            if (isExamMode && opts.onMinorError) opts.onMinorError(4, 'Programma: activiteit/ruimte-combinatie voldeed niet aan alle randvoorwaarden.');
             render();
             return;
           }
 
           state.completed = true;
           C.Sound.play('ok');
+          const planSummary = {
+            slot1: ev.a1.title + ' (' + ev.z1.short + ')',
+            slot2: ev.a2.title + ' (' + ev.z2.short + ')',
+            slot3: ev.a3.title + ' (' + ev.z3.short + ')',
+            activityTitle: ev.a3.title,
+            zoneName: ev.z3.short,
+            snackText: ev.snack.text
+          };
           if (isExamMode && opts.onComplete) {
-            opts.onComplete({ errors: state.errors, criticalBlocks: state.criticalBlocks });
+            opts.onComplete({ plan: planSummary, errors: state.errors, criticalBlocks: state.criticalBlocks });
           } else {
             const score = Math.max(0, 100 - state.errors * 8 - state.criticalBlocks * 12);
             C.saveProgress('oef3', { completed: true, score, caseId: state.casus.id });
